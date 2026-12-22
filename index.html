@@ -425,6 +425,36 @@ nav.main .dropdown a.on::after{display:none}
 .team-card .socials span{font-size:12px;font-weight:600;border:1px solid var(--border);border-radius:2px;padding:4px 11px;color:var(--dim)}
 .dept-head{font-family:var(--font-heading);font-weight:600;font-size:clamp(34px,4.4vw,44px);line-height:1.08;margin:64px 0 28px;border-top:3px solid var(--rule);padding-top:26px}
 @media(prefers-reduced-motion:reduce){.dropdown,.nav-item .caret,.acc-btn .caret,.card,.list-row,.btn,.hero-pick{transition:none}}
+
+/* sample-content additions: articles, FAQs, discussions, timelines */
+.faq{border-top:3px solid var(--rule);margin:28px 0}
+.faq details{border-bottom:1px solid var(--border);padding:6px 2px}
+.faq summary{cursor:pointer;font-family:var(--font-heading);font-weight:600;font-size:25px;line-height:1.25;padding:16px 4px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--accent);font-size:26px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--dim);max-width:760px;margin:0 4px 20px;line-height:1.8}
+.toc-link{display:flex;gap:20px;padding:20px 4px;border-bottom:1px solid var(--border);align-items:baseline;text-decoration:none;flex-wrap:wrap}
+.toc-link:hover{background:var(--surface)}
+.toc-link .no{font-family:var(--font-heading);font-weight:600;color:var(--accent);font-size:27px;flex:none;width:32px}
+.toc-link .toc-main{flex:1;min-width:min(260px,100%)}
+.toc-link h3{margin:2px 0 4px;font-family:var(--font-heading);font-weight:600;font-size:28px;line-height:1.15}
+.toc-link p{margin:0;color:var(--dim);font-size:14.5px;line-height:1.7}
+.post{border-bottom:1px solid var(--border);padding:24px 4px}
+.post:first-child{border-top:1px solid var(--border)}
+.post h3{margin:0 0 4px;font-family:var(--font-heading);font-weight:600;font-size:25px}
+.post p{margin:6px 0;color:var(--dim);line-height:1.78;max-width:780px}
+.timeline{border-top:3px solid var(--rule);margin:28px 0}
+.timeline .tl-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;padding:24px 2px;border-bottom:1px solid var(--border)}
+.timeline .tl-when{font-family:var(--font-heading);font-weight:600;font-size:23px;color:var(--accent);line-height:1.25}
+.timeline h3{margin:0 0 5px;font-family:var(--font-heading);font-weight:600;font-size:27px}
+.timeline p{margin:0;color:var(--dim);line-height:1.75;max-width:720px}
+@media(max-width:640px){.timeline .tl-row{grid-template-columns:minmax(0,1fr);gap:6px}}
+.chapter-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
+.chapter-list li{display:flex;gap:18px;padding:15px 4px;border-bottom:1px solid var(--border);align-items:baseline;flex-wrap:wrap}
+.chapter-list .tc{font-weight:600;color:var(--accent);font-size:13px;letter-spacing:.06em;flex:none;width:58px}
+.sample-banner{border:1.5px dashed var(--sage-deep);background:var(--surface);border-radius:var(--radius);padding:20px 24px;margin:0 0 36px;color:var(--dim);line-height:1.75}
+.sample-banner strong{color:var(--text)}
 </style>
 </head>
 <body>
@@ -504,28 +534,131 @@ const EPISODES=Array.from({length:20},(_,i)=>{const show=SHOWS[i%12],author=AUTH
 title:author.title+" on \u201C"+book.title+"\u201D",show:show.title,showId:show.id,host:show.host,guest:author.title,guestId:author.id,book:book.title,bookId:book.id,
 category:EP_CATS[i%10],durationMin:24+((i*7)%38),daysAgo:i*2,featured:i<4,
 body:"A conversation with "+author.title+" about "+book.title+", the writing life, and the stories still to come. (Demo episode.)",
-transcript:"[00:00] Host: Welcome to Book Radio.\n[00:42] "+author.title+": Thank you — it is a joy to talk about this book.\n[02:15] Host: Where did the story begin?\n[02:31] "+author.title+": With a single image I could not put down. (Demo transcript sample — the full platform publishes the reviewed transcript.)"};});
+notes:["Where "+book.title+" began: the image, place or question "+author.title+" could not put down.","Craft talk: structure, voice and the chapter that took the longest to get right.","Readings from the book, chosen by the author, with the story behind each passage.","Listeners' questions — and the book "+author.title+" recommends to every reader who finishes this one."],
+chapters:[["00:00","Welcome and introduction"],["02:15","Where the story began"],["11:40","Reading: a favourite passage"],["19:05","Craft, process and the writing life"],["31:20","Listeners' questions"],["38:45","What to read next"]],
+transcript:"[00:00] Host: Welcome to Book Radio, and to "+show.title+". Our guest today is "+author.title+", author of "+book.title+".\n[00:42] "+author.title+": Thank you — it is a joy to talk about this book.\n[02:15] Host: Where did the story begin?\n[02:31] "+author.title+": With a single image I could not put down. Everything else was learning to listen to it.\n[11:40] Host: Would you read us a passage?\n[11:52] "+author.title+": Gladly. This is the chapter I rewrote more than any other…\n[31:20] Host: A listener asks what you hope readers carry away.\n[31:38] "+author.title+": A question, I hope. The best books send you back into your own life looking at it differently.\n(Demo transcript sample — the full platform publishes the reviewed transcript.)"};});
 const EVENTS=[
-["Live: Amara Okafor in Conversation","Author Interview",2,"Grace Agbaje","Amara Okafor"],
-["Book Launch: The Water Keeps Its Secrets","Book Launch",5,"David Osei","Jonas Lindqvist"],
-["Poetry Hour Special: Desert Psalms","Poetry Reading",8,"Lucia Fernández","Tomas Herrera"],
-["Writers' Room Workshop: First Chapters","Writing Workshop",12,"Lucia Fernández","Clara Whitfield"],
-["Global Book Club: The Houses We Carry","Book Club",15,"Israel Adediran","Amara Okafor"]
-].map((e,i)=>({id:i+1,kind:"event",title:e[0],type:e[1],daysAhead:e[2],host:e[3],guest:e[4],featured:i<3,
-body:"Join us live for "+e[0]+". Hosted by "+e[3]+" with "+e[4]+". (Demo event — dates are illustrative.)"}));
+{title:"Live: Amara Okafor in Conversation",type:"Author Interview",daysAhead:2,host:"Grace Agbaje",guest:"Amara Okafor",format:"Live on Book Radio · audience Q&A",book:"The Houses We Carry",
+body:"Grace Agbaje talks with Amara Okafor about The Houses We Carry — family, oceans and the houses we carry with us. Bring your questions for the live Q&A. (Demo event — dates are illustrative.)",
+agenda:["Welcome and reading: the opening chapter, read by the author","In conversation: where the story began, and the image that would not let go","Audience questions, live","The Editor's Shelf: what Amara Okafor is reading now"]},
+{title:"Book Launch: The Water Keeps Its Secrets",type:"Book Launch",daysAhead:5,host:"David Osei",guest:"Jonas Lindqvist",format:"Live launch · reading and signing queue",book:"The Water Keeps Its Secrets",
+body:"The launch night for Jonas Lindqvist's slow-burn coastal mystery — a reading, a conversation about writing silence into crime fiction, and first copies. (Demo event — dates are illustrative.)",
+agenda:["Launch reading: the ferry chapter","In conversation with David Osei","Audience questions and theories — spoiler-free","Signing and meet the author"]},
+{title:"Poetry Hour Special: Desert Psalms",type:"Poetry Reading",daysAhead:8,host:"Lucia Fernández",guest:"Tomas Herrera",format:"Bilingual reading · Spanish and English",book:"Desert Psalms",
+body:"Tomas Herrera reads from Desert Psalms in Spanish and English, with Lucia Fernández on the art of carrying a poem across languages. (Demo event — dates are illustrative.)",
+agenda:["Readings from Desert Psalms, in both languages","On translation: what refuses to travel","Requests: listeners choose the closing poem","New work, heard in public for the first time"]},
+{title:"Writers' Room Workshop: First Chapters",type:"Writing Workshop",daysAhead:12,host:"Lucia Fernández",guest:"Clara Whitfield",format:"Live workshop · bring your opening page",book:"The Cartographer's Daughters",
+body:"Three hundred writers, one opening page each. Clara Whitfield and Lucia Fernández workshop first chapters live, with editors joining for the final hour. (Demo event — dates are illustrative.)",
+agenda:["What a first page must promise","Live workshop: opening pages read and discussed","Editors' panel: how a manuscript becomes a lead title","Your revision plan for the week ahead"]},
+{title:"Global Book Club: The Houses We Carry",type:"Book Club",daysAhead:15,host:"Israel Adediran",guest:"Amara Okafor",format:"Live book club · readers everywhere",book:"The Houses We Carry",
+body:"Our global book club meets live to discuss The Houses We Carry — chapters 1–8, favourite lines read aloud, and questions for the author. (Demo event — dates are illustrative.)",
+agenda:["Favourite lines, read aloud by members","Discussion: which house is home?","Questions for Amara Okafor","Next pick announced"]},
+{title:"Children's Story Hour: Nia and the Talking Baobab",type:"Book Club",daysAhead:4,host:"Israel Adediran",guest:"Grace Mbeki",format:"Family story session · read along live",book:"Nia and the Talking Baobab",
+body:"A family read-along of Nia and the Talking Baobab with Grace Mbeki — two chapters, young readers' questions, and drawings described on air. (Demo event — dates are illustrative.)",
+agenda:["Story time: chapters one and two, read aloud","Young readers ask the author","Draw the baobab: favourites described on air","Bedtime chapter to take home"]},
+{title:"Inside Publishing: Meet the Editors",type:"Publisher Panel",daysAhead:19,host:"Israel Agbaje",guest:"Harbour & Vale Press",format:"Panel and audience questions",book:"The Publishing Desk",
+body:"Editors from three houses on lists, advances, translation and finding new voices — candid answers to the questions writers actually ask. (Demo event — dates are illustrative.)",
+agenda:["How a list is built, season by season","What editors look for in a submission","Translation, audio and the new book tour","Audience questions"]},
+{title:"Poetry at Dusk: Open Mic Night",type:"Poetry Reading",daysAhead:22,host:"Lucia Fernández",guest:"Tomas Herrera",format:"Open mic · forty voices, three minutes each",book:"Songs for a Small Hour",
+body:"Forty new voices, three minutes each, one microphone. The strongest readers are invited back for full Poetry Hour features. (Demo event — dates are illustrative.)",
+agenda:["Open mic, first half: twenty voices","Tomas Herrera reads from Songs for a Small Hour","Open mic, second half","Invitations announced for Poetry Hour features"]}
+].map((e,i)=>({id:i+1,kind:"event",featured:i<3,...e}));
 const ARTICLES=[
-["Why literary radio is having a renaissance","Listeners are gathering around live author conversations in record numbers."],
-["The rise of the global book club","Reading groups now span continents — and meet on air."],
-["Inside the new wave of translated fiction","Publishers are betting on voices from every language."],
-["How authors are finding readers through audio","Interviews and readings are becoming the new book tour."]
-].map((a,i)=>({id:i+1,kind:"article",title:a[0],body:a[1],featured:i===0,daysAgo:i,author:"Book Radio Newsroom"}));
+{title:"Why literary radio is having a renaissance",category:"Broadcasting",daysAgo:0,readMin:5,author:"Book Radio Newsroom",
+body:"Listeners are gathering around live author conversations in record numbers — and staying for the whole hour.",
+pull:"A voice in the ear is the most intimate bookshelf there is.",
+text:["Something has shifted in how readers meet books. The five-minute publicity interview still exists, but alongside it a slower habit is growing: listeners settling in for a full hour with a writer, hearing a chapter read aloud, asking questions in real time, and leaving with a reading list. Literary radio — live, conversational, unhurried — is having a renaissance. (Sample newsroom story.)",
+"Producers point to intimacy. A voice in the ear is the most intimate bookshelf there is: it travels on the bus, in the kitchen, on the evening walk. Authors, meanwhile, say a long conversation lets them talk about the book they actually wrote, rather than the one that fits a soundbite.",
+"Book Radio is built for exactly this moment: live programmes, a growing episode library, book clubs that meet on air, and a magazine that carries the conversation onto the page. The renaissance is not nostalgia. It is readers choosing company."]},
+{title:"The rise of the global book club",category:"Reading Life",daysAgo:1,readMin:4,author:"Book Radio Newsroom",
+body:"Reading groups now span continents — and meet on air, with the author sometimes in the room.",
+pull:"The book club did not move online. It moved everywhere.",
+text:["The book club used to be eight neighbours and a bottle of wine. Now it is forty readers across six time zones, a shared chapter schedule, and a live session where the author drops in to answer questions. The book club did not move online. It moved everywhere. (Sample newsroom story.)",
+"What changed is not the reading but the gathering. Live audio makes a meeting feel like a meeting — laughter, disagreement, the pause before someone says the thing that changes how everyone sees the ending. Hosts keep the conversation warm; the chat keeps it honest.",
+"Our own clubs — from Nordic Noir Nights to the Houses We Carry Readers — meet live on Book Radio, and every club page carries discussion prompts so no meeting ever starts from silence."]},
+{title:"Inside the new wave of translated fiction",category:"Publishing",daysAgo:2,readMin:6,author:"Book Radio Newsroom",
+body:"Publishers are betting on voices from every language, and readers are following them across borders.",
+pull:"Every translation is a second act of authorship.",
+text:["A desert poet from Chile, a crime writer from Mexico City, a novelist of Beirut in exile: the most exciting shelves in the bookshop are increasingly the translated ones. Publishers are betting on voices from every language, and readers are following them across borders. (Sample newsroom story.)",
+"Translators, long invisible, are finally on the cover. Every translation is a second act of authorship — a writer in one language trusting a writer in another to carry rhythm, humour and silence across. When it works, the book does not feel imported. It feels inevitable.",
+"On Book Radio, Literary Conversations and Poetry Hour follow these journeys, and our Translation Issue of the magazine traces how a book travels from a desk in one country to a reader in another."]},
+{title:"How authors are finding readers through audio",category:"Authors",daysAgo:3,readMin:5,author:"Book Radio Newsroom",
+body:"Interviews and readings are becoming the new book tour — one conversation, heard everywhere.",
+pull:"One good conversation can do the work of a hundred posters.",
+text:["The traditional book tour asked an author to be in one room at a time. Audio asks something different: be in one conversation, and be heard everywhere. Interviews and readings are becoming the new book tour. (Sample newsroom story.)",
+"One good conversation can do the work of a hundred posters. Listeners hear the writer think, laugh and read the passage that matters; the episode stays in the library, discoverable for years; book clubs pick the title up because they heard the voice behind it.",
+"That is the promise Book Radio makes to authors: submit your book, and if it is a fit, we will put it in front of devoted readers — live, on the page, and in the episode library."]},
+{title:"Children's story hour: the bedtime broadcast families plan around",category:"Children's Books",daysAgo:5,readMin:4,author:"Book Radio Newsroom",
+body:"Read-aloud radio is winning back the last half-hour of the day — one chapter, one voice, lights low.",
+pull:"A story read aloud is a room getting quieter together.",
+text:["Families are rediscovering the oldest broadcast format of all: a story, read aloud, at the same time every evening. Children's story hour is winning back the last half-hour of the day — one chapter, one voice, lights low. (Sample newsroom story.)",
+"A story read aloud is a room getting quieter together. Teachers report children quoting lines at school; grandparents join from another city and hear the same chapter as their grandchildren. The shared schedule matters as much as the story.",
+"Book Radio's Children's Story Hour, hosted by Israel Adediran, reads from books like Nia and the Talking Baobab and Pippa and the Night Train — with a children's corner in every magazine issue for families who want to keep reading."]},
+{title:"Poetry open mics are filling rooms again",category:"Poetry",daysAgo:7,readMin:4,author:"Book Radio Newsroom",
+body:"Forty new voices in one evening: the open mic has become poetry's front door.",
+pull:"Nobody claps politely at a good open mic. They gasp.",
+text:["The poetry open mic — three minutes, one microphone, a room holding its breath — is filling venues and live streams alike. Forty new voices in one evening is no longer unusual; it is the format working as intended. (Sample newsroom story.)",
+"Nobody claps politely at a good open mic. They gasp, laugh, and write down lines on their phones. For new poets it is a first audience; for listeners, a way to hear a city's inner life in an hour.",
+"Our Poetry at Dusk specials feed directly into Poetry Hour features: the strongest open-mic voices are invited back for full readings and interviews."]},
+{title:"What a book launch looks like when the audience is everywhere",category:"Events",daysAgo:9,readMin:5,author:"Book Radio Newsroom",
+body:"A reading, a live interview, a signing queue — and listeners on four continents asking questions.",
+pull:"The launch night no longer ends at the door.",
+text:["A launch used to be a room, a table of books and a queue. Now the room is still there — but so is everyone else. A reading, a live interview and audience questions from four continents: the launch night no longer ends at the door. (Sample newsroom story.)",
+"Publishers have noticed. A launch that is also a broadcast produces an episode, a magazine feature and a book-club pick in a single evening. The signing queue still matters; it just shares the night with the chat window.",
+"Book Radio's past-events archive shows how these evenings run — and the Events page lists the next ones to join live."]},
+{title:"Reading lists are the new front table",category:"Reading Life",daysAgo:12,readMin:4,author:"Book Radio Newsroom",
+body:"Curated shelves — by editors, hosts and book clubs — now guide more readers than any display table.",
+pull:"Readers do not want more choice. They want a trusted shelf.",
+text:["Walk into any bookshop and the front table still does its quiet work. Online, its successor is the reading list: a short, opinionated shelf assembled by someone whose taste you trust. (Sample newsroom story.)",
+"Readers do not want more choice. They want a trusted shelf — five books for a long journey, three debuts worth your weekend, the poetry to read at dusk. The list is a promise that someone has already done the wandering for you.",
+"The Editor's Shelf, our editorial reading lists and every book club's current pick are Book Radio's version of that front table — refreshed as the conversations move."]}
+].map((a,i)=>({id:i+1,kind:"article",featured:i===0,...a}));
 const CLUBS=[
-["Houses We Carry Readers","Literary Fiction","The Houses We Carry","public",48,3],
-["Nordic Noir Nights","Mystery","The Water Keeps Its Secrets","public",79,7],
-["Poetry at Dusk","Poetry","Desert Psalms","private",110,11]
-].map((c,i)=>({id:i+1,kind:"club",title:c[0],genre:c[1],currentBook:c[2],visibility:c[3],members:c[4],daysAhead:c[5],moderator:"Israel Adediran",
-body:"A welcoming "+c[1]+" reading group. We meet live on Book Radio and discuss between sessions. (Demo club.)"}));
-const PUBLISHERS=["Harbour & Vale Press","Meridian Books","Casa Editorial Demo"].map((t,i)=>({id:i+1,kind:"publisher",title:t,body:"Demo publisher profile, shown to illustrate how partner publishers appear on Book Radio."}));
+{title:"Houses We Carry Readers",genre:"Literary Fiction",currentBook:"The Houses We Carry",visibility:"public",members:48,daysAhead:3,moderator:"Israel Adediran",cadence:"Meets live every second Thursday",progress:"Reading chapters 1–8 this fortnight",
+body:"A welcoming literary fiction reading group following three generations of one family across an ocean. We meet live on Book Radio and discuss between sessions. (Demo club.)",
+prompts:["Which house in the novel feels most like home — and who gets to decide?","Where does the family's silence protect them, and where does it cost them?","If you could ask Amara Okafor one question about the ending, what would it be?"],
+posts:[["Sample member · Adaeze","The Lagos chapters undid me — the house is described like a relative, not a building. I read chapter six twice."],
+["Sample member · Marcus","Question for Thursday: is the ocean crossing a leaving or a carrying? I keep changing my mind."],
+["Israel Adediran · Host","Bring one line you underlined. We will open the live session by reading our favourites aloud."]]},
+{title:"Nordic Noir Nights",genre:"Mystery",currentBook:"The Water Keeps Its Secrets",visibility:"public",members:79,daysAhead:7,moderator:"David Osei (sample host)",cadence:"Meets live on the first Tuesday monthly",progress:"Reading to the midpoint — no spoilers beyond chapter 14",
+body:"Slow-burn suspense, coastal settings and detectives who never really retire. A mystery club for readers who like their clues cold and their landscapes colder. (Demo club.)",
+prompts:["What does the harbour know that the village will not say?","Is the retired detective investigating the case, or himself?","Which detail felt like a clue only in hindsight?"],
+posts:[["Sample member · Ingrid","The ferry timetable chapter is a masterclass — dread built out of pure logistics."],
+["Sample member · Tom","I have a theory about the lighthouse keeper and I am prepared to defend it live."],
+["David Osei · Sample host note","Spoiler rule holds until the midpoint discussion. Theories welcome; revelations are not."]]},
+{title:"Poetry at Dusk",genre:"Poetry",currentBook:"Desert Psalms",visibility:"private",members:110,daysAhead:11,moderator:"Lucia Fernández (sample host)",cadence:"Meets live at dusk, last Sunday monthly",progress:"One poem a day; favourites shared each Sunday",
+body:"Poems of salt, starlight and silence, read slowly and aloud. A private circle for readers who keep a poem by the bed. (Demo club.)",
+prompts:["Which psalm would you read to someone who thinks they do not like poetry?","How does the desert change the speaker across the collection?","What does silence do in these poems that words cannot?"],
+posts:[["Sample member · Rosa","Read 'Salt' aloud at actual dusk. The room went completely still."],
+["Sample member · Ben","The short poems are the bravest ones. Three lines and nowhere to hide."],
+["Lucia Fernández · Sample host note","Next session: bring a poem of your own, or one you wish you had written."]]},
+{title:"The Young Readers' Circle",genre:"Children's",currentBook:"Nia and the Talking Baobab",visibility:"public",members:64,daysAhead:4,moderator:"Israel Adediran",cadence:"Family session every Saturday morning",progress:"Two chapters a week, read aloud together",
+body:"Families reading together, with story time live on air and questions from young readers at the end of every session. Grown-ups welcome; wonder required. (Demo club.)",
+prompts:["What story would the oldest tree in your street tell?","Which of the baobab's tales was your favourite — and why?","Draw the baobab's face. What expression did you give it?"],
+posts:[["Sample parent · Funke","My daughter now greets our street tree every morning. The book has changed our walk to school."],
+["Sample young reader · age 8","I think the baobab is lonely, not wise. That is why it talks so much."],
+["Israel Adediran · Host","Saturday: bring your drawings — we will describe our favourites on air."]]},
+{title:"Maps & Memory",genre:"History",currentBook:"The Cartographer's Daughters",visibility:"public",members:37,daysAhead:9,moderator:"Sample moderator · Helen",cadence:"Meets live every third Wednesday",progress:"Reading part two: the sisters divide the atlas",
+body:"Historical fiction and the true stories behind it — maps, empires and the women who redrew both. (Demo club.)",
+prompts:["Whose names get left off a map, and who decides?","How do the sisters' two atlases disagree about the same country?","What would your own life look like drawn as a map?"],
+posts:[["Sample member · Priya","The chapter where the border moves overnight should be taught in schools."],
+["Sample member · George","I came for the maps and stayed for the sisters' letters. Devastating in the best way."],
+["Sample moderator · Helen","Next meeting opens with a five-minute talk on real women cartographers."]]},
+{title:"First Chapters Workshop Circle",genre:"Writing",currentBook:"The Slow Orbit",visibility:"private",members:52,daysAhead:6,moderator:"Lucia Fernández (sample host)",cadence:"Workshop circle every second Monday",progress:"Reading for craft: openings, voice and structure",
+body:"Writers reading like writers — one published opening at a time, then workshop pages from members. Kind, specific, honest. (Demo club.)",
+prompts:["What does the first page promise, and does chapter three keep it?","Where does the voice become unmistakably this author's?","Rewrite the opening line three ways. Which survives?"],
+posts:[["Sample member · June","Studying this opening fixed my own chapter one. The restraint is the hook."],
+["Sample member · Ade","Workshop note: critique the page, encourage the writer. It works every time."],
+["Lucia Fernández · Sample host note","Bring 500 words. We read, we respond, we leave with one clear revision each."]]}
+].map((c,i)=>({id:i+1,kind:"club",...c}));
+const PUBLISHERS=[
+{title:"Harbour & Vale Press",focus:"Literary fiction & memoir",body:"Demo publisher profile. Harbour & Vale Press is shown here as an example partner: a literary list built around family sagas and memoir, launching titles with live author conversations and book-club features.",
+sampleList:["The Houses We Carry","A Table Between Worlds","Where the River Remembers"],services:["Launch nights","Author Spotlight interviews","Book-club partnerships"]},
+{title:"Meridian Books",focus:"Mystery, history & translated fiction",body:"Demo publisher profile. Meridian Books illustrates a partner specialising in crime and historical fiction in translation, using Publisher's Corner and campaign placements to reach devoted genre readers.",
+sampleList:["The Water Keeps Its Secrets","The Cartographer's Daughters","Midnight in Coyoacán"],services:["Publisher's Corner features","Featured placements","Translated-fiction campaigns"]},
+{title:"Casa Editorial Demo",focus:"Poetry & children's books",body:"Demo publisher profile. Casa Editorial Demo shows how a poetry and children's publisher might appear: bilingual readings, family story sessions and a children's corner in the magazine.",
+sampleList:["Desert Psalms","Nia and the Talking Baobab","Songs for a Small Hour"],services:["Poetry Hour readings","Children's Story Hour","Magazine features"]}
+].map((t,i)=>({id:i+1,kind:"publisher",...t}));
 const SCHEDULE=SHOWS.slice(0,8).map((s,i)=>({id:i+1,show:s.title,showId:s.id,host:s.host,guest:AUTHORS[i%10].title,book:BOOKS[i%15].title,
 type:["Live","Live","Pre-recorded","Live","Special","Live","Recurring","Live"][i],offsetHours:i*3-1,durationMin:60,recurrence:i%3===0?"Weekly":"One-time"}));
 const PLANS=[
@@ -617,21 +750,185 @@ const SPOTIFY_ITEMS=[
 const spotifyEmbed=s=>"https://open.spotify.com/embed/"+s.type+"/"+s.id+"?utm_source=generator";
 const spotifyOpen=s=>"https://open.spotify.com/"+s.type+"/"+s.id;
 const MAGAZINE=[
-["The Storytelling Issue","Current issue",0,"#96492F",["Amara Okafor: the long road home","Inside the global book club","Poetry at dusk: forty new voices","The editors' panel, in full"]],
-["The Translation Issue","Archive",1,"#14332B",["Voices across languages","Lucia Fernández on translating Tomas Herrera","How a book travels","Prize lists to watch"]],
-["The Debut Issue","Archive",2,"#46594A",["First novels, first chapters","Grace Mbeki's storytelling craft","The workshop diaries","New voices open mic"]],
-["The Publishing Issue","Archive",3,"#7A5522",["Inside the editors' room","Campaigns that find readers","The launch-night playbook","Audio is the new book tour"]]
-].map((m,i)=>{const d=new Date();d.setMonth(d.getMonth()-m[2]);return{id:i+1,kind:"issue",title:m[0],label:m[1],date:d,color:m[3],stories:m[4],featured:i===0,
-body:"The Book Radio Magazine — interviews, essays, reviews and behind-the-scenes stories from the station. (Demo issue.)"};});
+{title:"The Storytelling Issue",label:"Current issue",monthsAgo:0,color:"#96492F",theme:"Why stories gather us — on air, on the page, and around the table",
+body:"Our sample current issue: a cover conversation with Amara Okafor, inside the global book club, forty new poetry voices, a review, a children's corner and the editors' panel in full. (Sample / demo issue — every article is sample content.)",
+editorNote:"Welcome to The Storytelling Issue. Book Radio began with a simple conviction: a book comes alive when you hear its author speak. This sample issue shows how the magazine carries that conviction onto the page — cover conversations, reviews, poetry, a corner for young readers, and the publishing insight our listeners ask for most. Read it as you would listen: slowly, and in good company. — Fadare Grace, Founder & Editor-in-Chief (sample editor's note)",
+features:[
+{kicker:"Cover Story · Interview",title:"Amara Okafor: the long road home",author:"Grace Agbaje",readMin:9,standfirst:"Three generations, one ocean, and the houses we carry. Our cover conversation with the author of The Houses We Carry.",
+pull:"Home is not the house you leave. It is the one you learn to carry.",
+text:["There is a moment, halfway through The Houses We Carry, when the family home in Lagos is described the way other novels describe a person — fondly, and with a little exasperation. It is the moment readers write to us about. 'A house holds your history whether you ask it to or not,' Amara Okafor tells us, in this sample cover interview. 'I wanted to write about what we owe the places that raised us.' (Sample article about a demo catalogue book.)",
+"Okafor writes family sagas rooted in Lagos and London, and this novel crosses between them like a held breath. We talk about grandmothers as archivists, about the chapters she rewrote eleven times, and about why the final scene had to be quiet. 'After all that ocean,' she laughs, 'the book needed a whisper.'",
+"Listeners first met Okafor on Author Spotlight; magazine readers get the longer conversation — the reading list behind the novel, the house she grew up in, and the single image she could not put down. Home, she says, 'is not the house you leave. It is the one you learn to carry.'"]},
+{kicker:"Feature · Community",title:"Inside the global book club",author:"Israel Adediran",readMin:6,standfirst:"Forty-eight readers, six time zones, one book. How our book clubs meet live — and why nobody wants to miss a session.",
+pull:"The book club did not move online. It moved everywhere.",
+text:["Thursday evening, station time. The Houses We Carry Readers are gathering: a teacher in Lagos, a nurse finishing a shift in Toronto, two sisters sharing one screen in London. Israel Adediran opens, as always, with favourite lines read aloud. (Sample feature.)",
+"The format is simple and it works: a shared reading schedule, discussion prompts published in advance, and a live session where disagreement is welcome and spoilers are not. Members say the club changed their reading — they annotate now, they argue kindly, they finish books they would once have abandoned.",
+"This sample feature follows one club through a full season, from first chapters to the author Q&A, and shares the prompts that sparked our best discussions — so your own reading group can borrow them."]},
+{kicker:"Poetry",title:"Poetry at dusk: forty new voices",author:"Lucia Fernández",readMin:5,standfirst:"Three minutes, one microphone, a room holding its breath. Notes from our open-mic special, with three poems to read tonight.",
+pull:"Nobody claps politely at a good open mic. They gasp.",
+text:["Forty poets. Three minutes each. One microphone and a live audience that had come, many of them, straight from work. Our Poetry at Dusk open-mic special remains the evening listeners ask us to repeat. (Sample article.)",
+"What makes an open mic sing is risk: a first poem read in a shaking voice, a grandmother performing for the first time since school, a teenager whose three lines silenced the room. Nobody claps politely at a good open mic. They gasp, then they write the line down.",
+"Three of the evening's voices were invited back for full Poetry Hour features. This sample piece introduces them — and prints a short poem from each, chosen for readers meeting them for the first time."]},
+{kicker:"Review",title:"Review: The Houses We Carry",author:"Kwame Mensah",readMin:6,standfirst:"Three generations, one ocean, and a final chapter that earns every tear. Our review of Amara Okafor's luminous saga.",
+pull:"A final chapter that earns every tear it asks for.",
+text:["Some novels announce their ambitions; The Houses We Carry simply opens a door and lets you into a family's life. Three generations cross an ocean between Lagos and London, and Okafor makes the crossing feel less like geography than weather — something the whole family lives inside. (Sample review of a demo catalogue book.)",
+"The middle chapters are the triumph: a wedding, a silence at a kitchen table, a letter read forty years late. Okafor trusts small scenes to carry large history, and they do. If the pace slackens anywhere, it is the way a held breath slackens — deliberately.",
+"And then the final chapter, which we will not spoil, except to say it earns every tear it asks for. Read it with someone you can call afterwards. You will want to talk."]},
+{kicker:"Children's Corner",title:"The children's corner: stories to read aloud tonight",author:"Israel Adediran",readMin:4,standfirst:"A baobab that talks, a train that stops only in dreams — plus three questions to ask your young reader after lights-out.",
+pull:"A story read aloud is a room getting quieter together.",
+text:["Every issue, our children's corner chooses two books for the last half-hour of the day. This month: Nia and the Talking Baobab, in which the oldest tree in the village has stories to tell, and Pippa and the Night Train, a bedtime adventure aboard a train that only stops in dreams. (Sample article about demo catalogue books.)",
+"Read them slowly. Pause where Nia pauses. Let your young reader guess what the baobab will say next — children are better at this than adults, and they know it.",
+"Afterwards, three questions that never fail: Which story would the oldest tree on our street tell? Where would your night train stop? And what should we read tomorrow? A story read aloud is a room getting quieter together — keep the room, keep the ritual."]},
+{kicker:"Publishing",title:"The editors' panel, in full",author:"Israel Agbaje",readMin:8,standfirst:"Lists, advances, translation and finding new voices — the candid highlights of our Inside Publishing panel.",
+pull:"We look for the book only this writer could have written — then we protect it.",
+text:["'We look for the book only this writer could have written — then we protect it.' That sentence, from our Inside Publishing editors' panel, drew the longest applause of the evening, and it anchors this sample report. (Sample article.)",
+"Editors from three houses spoke candidly about how a list is built, what an advance really signals, why translation is booming, and how audio — interviews, readings, book clubs on air — has become part of a book's life rather than an afterthought.",
+"Writers in the audience asked the practical questions: How long should a submission letter be? What makes you stop reading? The answers, in full, are the most useful pages in this issue for anyone with a manuscript in a drawer."]},
+{kicker:"Reading List",title:"The Editor's Shelf: five books for a long journey",author:"Fadare Grace",readMin:4,standfirst:"A saga, a mystery, a memoir with recipes, poems for the night train, and a children's book to read aloud at the other end.",
+pull:"Readers do not want more choice. They want a trusted shelf.",
+text:["Packing for a long journey is an editorial act. This sample reading list from the Editor's Shelf chooses five demo catalogue titles that travel well together. (Sample reading list.)",
+"Start with The Houses We Carry for the long middle hours; keep The Water Keeps Its Secrets for the stretch where you need a harbour, a ferry and a secret. A Table Between Worlds will make you hungry in the best way — recipes and recollections between Chennai and Toronto.",
+"For the night hours, Songs for a Small Hour: intimate poems for the quietest part of the journey. And at the other end, if there is a young reader waiting, Nia and the Talking Baobab — because arriving with a story to read aloud is the best kind of arrival."]}
+]},
+{title:"The Translation Issue",label:"Archive",monthsAgo:1,color:"#14332B",theme:"Voices across languages — how a book travels",
+body:"Sample archive issue: translators on the cover, a bilingual poetry reading, and how a book travels from a desk in one country to a reader in another. (Sample / demo issue.)",
+editorNote:"Every translation is a second act of authorship. This sample archive issue celebrates the writers who carry other writers across languages — and the readers who follow them. — The Editors (sample editor's note)",
+features:[
+{kicker:"Cover Story",title:"Voices across languages",author:"Lucia Fernández",readMin:8,standfirst:"The translators finally on the cover — and the books that would not exist for most of us without them.",
+pull:"A translation does not feel imported. It feels inevitable.",
+text:["A desert poet from Chile, a crime writer from Mexico City, a novelist of Beirut in exile: the most exciting shelves are increasingly the translated ones. This sample cover story meets the translators who carry those voices across. (Sample article.)",
+"When translation works, the book does not feel imported. It feels inevitable — as if it had always been written in your language, waiting for you. That invisibility is the craft, and this issue makes it visible."]},
+{kicker:"Interview",title:"Lucia Fernández on translating Tomas Herrera",author:"Grace Agbaje",readMin:7,standfirst:"Salt, starlight and silence: carrying Desert Psalms from Spanish into English, line by line.",
+pull:"Some lines refuse to travel. Those are the ones you carry most carefully.",
+text:["'Some lines refuse to travel,' Lucia Fernández says. 'Those are the ones you carry most carefully.' In this sample interview she walks us through three poems from Desert Psalms and the choices behind every English line. (Sample article about a demo catalogue book.)",
+"We talk about rhythm before meaning, about silence as punctuation, and about reading the translation aloud at dusk — the only honest test a poem of the desert will accept."]},
+{kicker:"Feature",title:"How a book travels",author:"Israel Agbaje",readMin:6,standfirst:"Rights, scouts, sample chapters and a leap of faith: the journey from one country's desk to another's bookshop.",
+pull:"Every border a book crosses is crossed by a person who believed in it.",
+text:["Before a translated book reaches a reader, it crosses a dozen desks: the scout who spots it, the editor who champions it, the translator who rebuilds it. This sample feature follows that journey step by step. (Sample article.)",
+"Every border a book crosses is crossed by a person who believed in it. Understanding that chain changes how you read the finished book — gratefully."]},
+{kicker:"Reading List",title:"Prize lists to watch",author:"Kwame Mensah",readMin:4,standfirst:"A sample guide to reading prize lists like an editor: what the shortlists signal, and where to start.",
+pull:"A shortlist is a reading list with an argument attached.",
+text:["A shortlist is a reading list with an argument attached. This sample guide shows how our editors read prize lists — for range, for risk, and for the one title everyone will be discussing by winter. (Sample reading list.)",
+"Start with the book you would never have picked up. That is what lists are for."]}
+]},
+{title:"The Debut Issue",label:"Archive",monthsAgo:2,color:"#46594A",theme:"First novels, first chapters, first audiences",
+body:"Sample archive issue: debut writers on the fear and joy of a first book, a storytelling masterclass, and the workshop diaries. (Sample / demo issue.)",
+editorNote:"Every author was a debut once. This sample archive issue is for the writers at the beginning — and the readers who love discovering them first. — The Editors (sample editor's note)",
+features:[
+{kicker:"Cover Story",title:"First novels, first chapters",author:"Grace Agbaje",readMin:8,standfirst:"What a first page must promise — debut writers on openings, nerves and the readers who found them.",
+pull:"A first chapter is a promise. The book is how you keep it.",
+text:["Ask a debut writer about their first chapter and they will tell you about the forty versions that came before it. This sample cover story gathers first-book stories from across our demo catalogue. (Sample article.)",
+"A first chapter is a promise; the book is how you keep it. The writers here kept theirs in wildly different ways — which is exactly the encouragement a new writer needs."]},
+{kicker:"Craft",title:"Grace Mbeki's storytelling craft",author:"Israel Adediran",readMin:6,standfirst:"The children's author on rhythm, repetition and trusting young readers with big feelings.",
+pull:"Children do not need smaller feelings. They need truer stories.",
+text:["'Children do not need smaller feelings,' Grace Mbeki says. 'They need truer stories.' In this sample craft piece, the author of Nia and the Talking Baobab breaks down how a read-aloud story is built. (Sample article about a demo catalogue book.)",
+"Rhythm first, repetition as a handrail, and one moment of genuine wonder per chapter: her rules are simple to state and hard to do, which is why her story hours fill up."]},
+{kicker:"Feature",title:"The workshop diaries",author:"Lucia Fernández",readMin:6,standfirst:"Inside a live first-chapters workshop: three hundred writers, one opening page each.",
+pull:"Critique the page. Encourage the writer.",
+text:["Three hundred writers joined our first-chapters workshop, each with an opening page and a held breath. This sample diary follows the evening from first reading to final revision plans. (Sample article.)",
+"The rule that made it work: critique the page, encourage the writer. Specific, kind and honest — the workshop left with three hundred clearer first chapters."]},
+{kicker:"Poetry",title:"New voices open mic",author:"Lucia Fernández",readMin:4,standfirst:"Three debut poets from our open mic, introduced with a poem each.",
+pull:"A first audience can change a writer's life. Ask any of these three.",
+text:["Every Poetry Hour feature begins somewhere; for these three poets it began with three minutes at an open mic. This sample piece introduces them, with a short poem from each. (Sample article.)",
+"A first audience can change a writer's life. If you write, find yours. If you listen, be someone's."]}
+]},
+{title:"The Publishing Issue",label:"Archive",monthsAgo:3,color:"#7A5522",theme:"Inside the editors' room — how books find their readers",
+body:"Sample archive issue: campaigns that find readers, the launch-night playbook, and why audio is the new book tour. (Sample / demo issue.)",
+editorNote:"How does a manuscript become a book people gather around? This sample archive issue opens the editors' room door. — The Editors (sample editor's note)",
+features:[
+{kicker:"Cover Story",title:"Inside the editors' room",author:"Israel Agbaje",readMin:8,standfirst:"Lists, lead titles and leaps of faith: a season inside publishing, as editors actually live it.",
+pull:"An editor's job is to fall in love professionally, on a deadline.",
+text:["'An editor's job is to fall in love professionally, on a deadline.' This sample cover story spends a season inside the editors' room, from submissions pile to lead title. (Sample article.)",
+"What emerges is less glamour than conviction: the books that travel are the ones someone inside the building refused to stop talking about."]},
+{kicker:"Feature",title:"Campaigns that find readers",author:"Kwame Mensah",readMin:6,standfirst:"Interviews, readings, book clubs and a magazine feature: how a thoughtful campaign gathers an audience.",
+pull:"One good conversation can do the work of a hundred posters.",
+text:["One good conversation can do the work of a hundred posters. This sample feature examines campaigns built around conversation — live interviews, launch nights, book-club picks — rather than noise. (Sample article.)",
+"The pattern is consistent: readers gather where they are treated as a community, not a market."]},
+{kicker:"Guide",title:"The launch-night playbook",author:"Grace Agbaje",readMin:5,standfirst:"Reading, conversation, audience questions, signing queue: how a great launch evening is actually run.",
+pull:"The launch night no longer ends at the door.",
+text:["A launch used to be a room and a queue. Now the room shares the night with listeners everywhere. This sample guide breaks down the running order of a launch that works in both places at once. (Sample article.)",
+"Reading first, conversation second, questions third, signing last — and an episode and magazine feature to carry the evening to everyone who could not be there."]},
+{kicker:"Opinion",title:"Audio is the new book tour",author:"Fadare Grace",readMin:5,standfirst:"One conversation, heard everywhere: why the author's voice now travels further than the author can.",
+pull:"Be in one conversation, and be heard everywhere.",
+text:["The traditional tour asked an author to be in one room at a time. Audio asks something better: be in one conversation, and be heard everywhere. (Sample opinion piece.)",
+"The episode stays in the library, the book club picks the title up, and a reader on another continent hears the writer think aloud. That is not a replacement for meeting readers. It is meeting more of them."]}
+]}
+].map((m,i)=>{const d=new Date();d.setMonth(d.getMonth()-m.monthsAgo);
+return{id:i+1,kind:"issue",date:d,featured:i===0,stories:m.features.map(f=>f.title),...m};});
 const EDITORIAL=[
-["Editor's Letter: Why we gather around stories","Editor's Letter","Fadare Grace",2,4,"Radio is the oldest social network for readers. A letter on what Book Radio is for — and where it goes next."],
-["Review: The Houses We Carry","Book Reviews","Kwame Mensah",5,6,"Three generations, one ocean, and a final chapter that earns every tear. Our review of Amara Okafor's luminous saga."],
-["The quiet power of the slow interview","Opinion","Grace Agbaje",9,5,"Against the five-minute publicity slot: what happens when an author is given an hour and a good listener."],
-["Review: The Water Keeps Its Secrets","Book Reviews","David Osei",14,6,"Nordic noir at its most patient — a ferry that never arrived, and a detective who never really left."],
-["What publishers actually look for","Publishing Insights","Israel Agbaje",20,7,"Editors from our panel share, candidly, how a manuscript becomes a list's lead title."],
-["In praise of reading aloud","Essays","Israel Adediran",27,5,"Children, grandparents, book clubs on air: the case for the spoken story in a scrolling age."],
-["Translation is a second act of authorship","Essays","Lucia Fernández",34,8,"On carrying Tomas Herrera's desert psalms from Spanish into English — and what refuses to travel."]
-].map((a,i)=>({id:i+1,kind:"editorial",title:a[0],category:a[1],author:a[2],daysAgo:a[3],readMin:a[4],body:a[5],featured:i===0}));
+{title:"Editor's Letter: Why we gather around stories",category:"Editor's Letter",author:"Fadare Grace",daysAgo:2,readMin:4,
+body:"Radio is the oldest social network for readers. A letter on what Book Radio is for — and where it goes next.",
+pull:"A book is never only a book. It is a conversation waiting to happen.",
+text:["Dear reader, welcome to Book Radio. I founded this station on a simple observation: people do not only read books, they gather around them. They press a novel into a friend's hands. They argue about endings. They read a line aloud to whoever is in the room. Radio — a voice, a story, a shared hour — is the oldest social network readers have. (Sample editor's letter.)",
+"That is what you will find here. Author Spotlight conversations that give a writer a full hour. Book clubs that meet live, across continents. A magazine that carries the conversation onto the page. Poetry at dusk, stories for children on Saturday mornings, and editors and publishers explaining, candidly, how books find their readers.",
+"Some of what you see on this public page is sample content, clearly labelled, showing how Book Radio will look and sound as our own programmes, issues and archive grow. The conviction underneath it is not a sample. A book is never only a book. It is a conversation waiting to happen — and you are invited. — Fadare Grace, Founder & Editor-in-Chief"]},
+{title:"Review: The Houses We Carry",category:"Book Reviews",author:"Kwame Mensah",daysAgo:5,readMin:6,
+body:"Three generations, one ocean, and a final chapter that earns every tear. Our review of Amara Okafor's luminous saga.",
+pull:"Okafor trusts small scenes to carry large history, and they do.",
+text:["Some novels announce their ambitions; The Houses We Carry simply opens a door and lets you into a family's life. Three generations cross an ocean between Lagos and London, and Amara Okafor makes the crossing feel less like geography than weather — something the whole family lives inside. (Sample review of a demo catalogue book.)",
+"The middle chapters are the triumph: a wedding, a silence at a kitchen table, a letter read forty years late. Okafor trusts small scenes to carry large history, and they do. Grandmothers become archivists; houses become relatives. If the pace slackens anywhere, it is the way a held breath slackens — deliberately.",
+"And then the final chapter, which we will not spoil, except to say it earns every tear it asks for. This is a book to read with someone you can call afterwards. Our global book club is discussing it live this month; bring your favourite line."]},
+{title:"The quiet power of the slow interview",category:"Opinion",author:"Grace Agbaje",daysAgo:9,readMin:5,
+body:"Against the five-minute publicity slot: what happens when an author is given an hour and a good listener.",
+pull:"Given an hour, an author stops performing the book and starts thinking about it.",
+text:["Every author knows the five-minute interview: the same three questions, the anecdote polished to a shine, the book held up to the camera. It has its place. But it is not a conversation, and readers can tell. (Sample opinion piece.)",
+"Given an hour, something changes. The author stops performing the book and starts thinking about it — the chapter that failed, the character who refused to behave, the reader they secretly wrote for. Listeners lean in, because thinking aloud is more intimate than any soundbite.",
+"That is the bet behind Author Spotlight and every long conversation on Book Radio: slowness is not a luxury. For books, it is the whole point."]},
+{title:"Review: The Water Keeps Its Secrets",category:"Book Reviews",author:"David Osei",daysAgo:14,readMin:6,
+body:"Nordic noir at its most patient — a ferry that never arrived, and a detective who never really left.",
+pull:"In a mystery, the landscape is never innocent.",
+text:["A ferry that never arrived. A retired detective who returns to the island anyway. Jonas Lindqvist's The Water Keeps Its Secrets is Nordic noir at its most patient — dread built out of timetables, weather and things a village will not say. (Sample review of a demo catalogue book.)",
+"'In a mystery, the landscape is never innocent,' Lindqvist told us, and the harbour here knows more than anyone. The investigation moves the way cold water moves: slowly, and then all at once. Readers who need a body by page ten should look elsewhere; readers who love a clue that only becomes a clue in hindsight are home.",
+"Our Nordic Noir Nights club is reading to the midpoint under a strict no-spoilers rule. Join them — theories welcome, revelations are not."]},
+{title:"What publishers actually look for",category:"Publishing Insights",author:"Israel Agbaje",daysAgo:20,readMin:7,
+body:"Editors from our panel share, candidly, how a manuscript becomes a list's lead title.",
+pull:"We look for the book only this writer could have written — then we protect it.",
+text:["'We look for the book only this writer could have written — then we protect it.' When an editor said that at our Inside Publishing panel, every writer in the audience sat up. This sample piece gathers the panel's most candid answers. (Sample article.)",
+"How a list is built: season by season, with lead titles chosen for conviction as much as category. What makes an editor stop reading: a first page that promises nothing in particular. What an advance signals: belief, budgeted. And why translation and audio now sit at the centre of a book's life, not its edges.",
+"If you have a manuscript in a drawer, read this before you submit anywhere — including to us. Our For Authors page explains how Book Radio features are chosen, and it starts with the same test: the book only you could have written."]},
+{title:"In praise of reading aloud",category:"Essays",author:"Israel Adediran",daysAgo:27,readMin:5,
+body:"Children, grandparents, book clubs on air: the case for the spoken story in a scrolling age.",
+pull:"A story read aloud is a room getting quieter together.",
+text:["Before reading was silent, it was social. Someone read; everyone else listened, mended, cooked, travelled. We gained privacy when reading went quiet, and we lost something too: the room getting quieter together. (Sample essay.)",
+"I hear it every Saturday on Children's Story Hour — a child correcting my character voices, a grandparent joining from another city, a parent who came to supervise and stayed for the chapter. Reading aloud is not a children's activity that adults outgrow. It is the original broadcast.",
+"So here is a small challenge from this essay: this week, read one page aloud to somebody. A poem at dusk counts. A chapter counts double. Notice what the room does."]},
+{title:"Translation is a second act of authorship",category:"Essays",author:"Lucia Fernández",daysAgo:34,readMin:8,
+body:"On carrying Tomas Herrera's desert psalms from Spanish into English — and what refuses to travel.",
+pull:"Some lines refuse to travel. Those are the ones you carry most carefully.",
+text:["Some lines refuse to travel. Those are the ones you carry most carefully. Translating Tomas Herrera's Desert Psalms from Spanish into English taught me that a poem is not a message to be delivered but a climate to be rebuilt — salt, starlight, silence and all. (Sample essay about a demo catalogue book.)",
+"Rhythm before meaning: that is the first rule. A line that is accurate but cannot be breathed is a line betrayed. The second rule is honesty about loss. Every translation leaves something at the border; the art is choosing what, and compensating elsewhere with interest.",
+"When it works, the book does not feel imported. It feels inevitable. That invisibility is why translators belong on covers — and why our Translation Issue put them there."]},
+{title:"Review: A Table Between Worlds",category:"Book Reviews",author:"Sample contributor · Meera Shah",daysAgo:6,readMin:5,
+body:"Recipes and recollections between Chennai and Toronto — a memoir you will read with a pencil and a shopping list.",
+pull:"Every recipe is a map back to a kitchen you loved.",
+text:["'Every recipe is a map back to a kitchen you loved.' Priya Raman's memoir A Table Between Worlds is built on that belief: a childhood split between Chennai and Toronto, told through the food that travelled and the food that could not. (Sample review of a demo catalogue book.)",
+"The chapters alternate between kitchens, and the effect is quietly devastating — a spice measured by hand in one city, searched for by name in another. Raman never forces the metaphor. She lets a meal do what meals do: gather people who are not in the same place.",
+"Read it with a pencil, and keep a shopping list nearby. You will finish the book hungry, in every sense."]},
+{title:"Reading list: five books for a long journey",category:"Reading Lists",author:"Fadare Grace",daysAgo:8,readMin:4,
+body:"A saga, a mystery, a memoir with recipes, poems for the night hours, and a children's book for the other end.",
+pull:"Readers do not want more choice. They want a trusted shelf.",
+text:["Packing for a long journey is an editorial act. This sample reading list chooses five demo catalogue titles that travel well together. (Sample reading list.)",
+"Start with The Houses We Carry for the long middle hours; keep The Water Keeps Its Secrets for the stretch where you need a harbour and a secret. A Table Between Worlds will make you hungry in the best way.",
+"For the night hours, Songs for a Small Hour. And if a young reader is waiting at the other end, arrive with Nia and the Talking Baobab. Arriving with a story to read aloud is the best kind of arrival."]},
+{title:"Reading list: where to start with poetry",category:"Reading Lists",author:"Lucia Fernández",daysAgo:16,readMin:4,
+body:"Two collections, one open mic, and a poem-a-day habit that takes four minutes. A gentle way in.",
+pull:"Start with one poem a day. Poetry rewards the unhurried.",
+text:["People who think they do not like poetry usually met it under exam conditions. This sample reading list offers a gentler way in: one poem a day, read aloud, at whatever hour your day goes quiet. (Sample reading list.)",
+"Begin with Desert Psalms — poems of salt, starlight and silence, short enough to memorise and strange enough to keep. Follow with Songs for a Small Hour, intimate poems for the quietest part of the night.",
+"Then come and listen: Poetry Hour readings and our Poetry at Dusk open mics are where poems stop being homework and start being company."]},
+{title:"How to host a book club people actually attend",category:"Opinion",author:"Israel Adediran",daysAgo:23,readMin:5,
+body:"A shared schedule, prompts in advance, favourite lines first — the small structures behind a club that lasts.",
+pull:"Nobody misses a meeting that starts with their favourite line.",
+text:["Book clubs rarely die of bad books. They die of vague arrangements: no schedule, no prompts, one person talking for an hour. This sample opinion piece shares the small structures behind clubs that last. (Sample article.)",
+"Publish the reading schedule and the discussion prompts in advance. Open with favourite lines read aloud — nobody misses a meeting that starts with their favourite line. Protect the spoiler rule like it is sacred, because to a mystery reader it is.",
+"And end by choosing the next book together. A club is a promise readers make to each other; these habits are how the promise gets kept."]},
+{title:"The first page: what editors and hosts listen for",category:"Publishing Insights",author:"Grace Agbaje",daysAgo:30,readMin:6,
+body:"A promise, a voice, a question the reader cannot put down — inside the opening page that earns a full hour on air.",
+pull:"A first chapter is a promise. The book is how you keep it.",
+text:["A first chapter is a promise; the book is how you keep it. Editors know this, and so does anyone who books author interviews: the opening page tells you whether a conversation will sing. (Sample article.)",
+"What we listen for is specific. A voice that could belong to no one else. A question the reader cannot put down. Restraint — the confidence to withhold. The Slow Orbit opens with a gardener tending the last orchard in space, and in one image you have the whole novel's weather.",
+"Writers: read your first page aloud. If you would not keep listening, neither will we — yet. Revise until you would. That is the whole workshop, and it works."]}
+].map((a,i)=>({id:i+1,kind:"editorial",featured:i===0,...a}));
 const LIVE={program:"Author Spotlight",host:"Grace Agbaje",guest:"Amara Okafor",book:"The Houses We Carry"};
 const listeners=()=>1200+Math.floor(Math.abs(Math.sin(Date.now()/600000))*900);
 const fmtDate=d=>d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
@@ -680,8 +977,12 @@ const interviewCard=v=>'<a class="card" href="#/interview/'+v.id+'"><p class="me
 const watchCard=(v,i)=>'<a class="card watch-card" href="#/video/'+i+'" aria-label="Watch interview: '+esc(v.author)+" \u2014 "+esc(v.title)+'"><div class="watch-thumb"><img src="'+v.thumb+'" alt="" loading="lazy" decoding="async"><span class="play-chip" aria-hidden="true">\u25b6</span></div><div class="wc-body"><h3>'+esc(v.author)+"</h3><p>"+esc(v.title)+'</p><p class="meta">'+esc(v.topic)+"<br>Video \u00b7 "+esc(v.source)+" on YouTube</p></div></a>";
 const watchRailItem=(v,i)=>'<button type="button" class="watch-item'+(i===watchSel?" on":"")+'" data-watch="'+i+'"'+(i===watchSel?' aria-current="true"':"")+'><img src="'+v.thumb+'" alt="" loading="lazy" decoding="async"><span class="wi-t">'+(i===watchSel?'<span class="now">Now showing</span>':"")+"<b>"+esc(v.author)+"</b><span>"+esc(v.topic)+"</span><span>"+esc(v.source)+" \u00b7 YouTube</span></span></button>";
 const spotifyCard=(s,i,featured)=>'<article class="card sp-card'+(featured?" sp-featured":"")+'"><div><span class="sp-badge"><span class="sp-dot" aria-hidden="true"></span>'+(featured?"Featured recording · Spotify":"Spotify")+'</span></div><h3>'+esc(s.title)+'</h3><p class="sp-source"><span class="sp-dot" aria-hidden="true"></span><span>'+esc(s.source)+(s.duration?" · "+esc(s.duration):"")+"</span></p><p>"+esc(s.note)+'</p><div class="sp-frame"><iframe data-spotify="'+i+'" src="'+spotifyEmbed(s)+'" title="Spotify player: '+esc(s.title)+'" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="btn btn-ghost btn-sm sp-open" href="'+spotifyOpen(s)+'" target="_blank" rel="noopener">Open in Spotify ↗</a></article>';
-const editorialCard=a=>'<a class="card" href="#/editorial/'+a.id+'"><p class="meta">'+esc(a.category)+" · "+fmtDate(new Date(Date.now()-a.daysAgo*86400000))+" · "+a.readMin+' min read</p><h3>'+esc(a.title)+"</h3><p>"+esc(a.body)+'</p><p class="meta">by '+esc(a.author)+"</p>"+demoTag()+"</a>";
+const editorialCard=a=>'<a class="card" href="#/editorial/'+a.id+'"><p class="meta">'+esc(a.category)+" · "+fmtDate(new Date(Date.now()-a.daysAgo*86400000))+" · "+a.readMin+' min read</p><h3>'+esc(a.title)+"</h3><p>"+esc(a.body)+'</p><p class="meta">by '+esc(a.author)+"</p>"+'<span class="demo-tag">Sample</span>'+"</a>";
 const magCover=(m,small)=>'<div class="mag-cover '+(small?"small":"")+'" style="background:'+m.color+'" role="img" aria-label="Magazine cover: '+esc(m.title)+'"><span class="mast">BOOK RADIO</span><span class="meta" style="color:#EFE3CB;margin-top:6px">MAGAZINE · '+esc(m.date.toLocaleDateString(undefined,{month:"long",year:"numeric"})).toUpperCase()+'</span><h3>'+esc(m.title)+"</h3><ul>"+m.stories.slice(0,small?2:4).map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul></div>";
+const sampleTag=()=>'<span class="demo-tag">Sample</span>';
+const proseHTML=(paras,pull)=>'<div class="prose">'+paras.map((t,i)=>'<p>'+esc(t)+'</p>'+(pull&&i===0?'<blockquote class="pullquote">\u201C'+esc(pull)+'\u201D</blockquote>':"")).join("")+"</div>";
+const faqHTML=items=>'<div class="faq">'+items.map(f=>'<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+"</p></details>").join("")+"</div>";
+const sampleBanner=t=>'<div class="sample-banner"><strong>Sample content.</strong> '+esc(t)+"</div>";
 const eventCard=e=>{const d=new Date(Date.now()+e.daysAhead*86400000);return '<a class="card" href="#/event/'+e.id+'"><p class="meta">'+esc(e.type)+" · "+fmtDate(d)+"</p><h3>"+esc(e.title)+'</h3><p>with '+esc(e.guest)+", hosted by "+esc(e.host)+'</p><p class="meta">Starts '+countdown(d.getTime())+"</p>"+demoTag()+"</a>";};
 function scheduleRows(limit){return '<div class="prog-list">'+SCHEDULE.slice(0,limit||99).map(s=>{const start=new Date(Date.now()+s.offsetHours*3600000);
 const station=start.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit",timeZone:"Africa/Lagos"});
@@ -772,8 +1073,10 @@ section("Magazine &amp; Literary News","Cover stories, essays and the week in bo
 '<div class="two-col"><div><a href="#/magazine" style="text-decoration:none" aria-label="Read the Book Radio Magazine">'+magCover(MAGAZINE[0],true)+'</a>'+
 '<p style="margin-top:16px"><a class="btn btn-gold btn-sm" href="#/magazine">Read the magazine</a> <a class="btn btn-ghost btn-sm" href="#/editorial">Editorial desk</a></p></div>'+
 '<div><h3 class="sub-head">Latest stories</h3>'+ARTICLES.slice(0,3).map(newsRow).join("")+
-'<a class="list-row" href="#/editorial/'+EDITORIAL[0].id+'"><span style="flex:1;min-width:200px"><h3>'+esc(EDITORIAL[0].title.replace("Editor's Letter: ",""))+'</h3><span class="meta">Editor’s Letter · by '+esc(EDITORIAL[0].author)+' · '+EDITORIAL[0].readMin+' min read</span></span>'+demoTag()+'</a>'+
-'<p style="margin-top:16px"><a class="btn btn-ghost btn-sm" href="#/news">All literary news</a></p></div></div>')+
+'<a class="list-row" href="#/editorial/'+EDITORIAL[0].id+'"><span style="flex:1;min-width:200px"><h3>'+esc(EDITORIAL[0].title.replace("Editor's Letter: ",""))+'</h3><span class="meta">Editor’s Letter · by '+esc(EDITORIAL[0].author)+' · '+EDITORIAL[0].readMin+' min read</span></span>'+sampleTag()+'</a>'+
+EDITORIAL.slice(1,3).map(a=>'<a class="list-row" href="#/editorial/'+a.id+'"><span style="flex:1;min-width:200px"><h3>'+esc(a.title)+'</h3><span class="meta">'+esc(a.category)+' · by '+esc(a.author)+' · '+a.readMin+' min read</span></span>'+sampleTag()+'</a>').join("")+
+'<p class="meta" style="margin-top:14px">In the current sample issue: '+esc(MAGAZINE[0].features[0].title)+' · '+esc(MAGAZINE[0].features[4].title)+' · '+esc(MAGAZINE[0].features[6].title)+'.</p>'+
+'<p style="margin-top:16px"><a class="btn btn-ghost btn-sm" href="#/news">All literary news</a> <a class="btn btn-ghost btn-sm" href="#/editorial">All editorial</a></p></div></div>')+
 section("Meet the Team","The presenters, producers and editors behind the microphone — the people bringing authors, stories and readers together.",
 '<div class="grid g4">'+TEAM.filter(t=>t.featured).concat(TEAM[5]).map(teamCard).join("")+"</div>","#/team","All team members")+
 section("From the Archive","Launch nights, readings, workshops and panels — highlights from past Book Radio events.",
@@ -795,6 +1098,9 @@ toggleBtn(state.favs,"fav:live","♥ Favourited (this visit)","♡ Favourite")+s
 '<div class="card"><h3>About this broadcast</h3><p>An example live program from the demo catalogue. In the full platform this page carries the real 24/7 stream (HLS/Icecast) with automatic failover, program artwork, and live chat. Nothing here pretends to be a real external stream — the real recordings on this page are the Spotify players above, credited to their shows.</p>'+
 '<label for="vol">Volume</label> <input id="vol" type="range" min="0" max="100" value="'+Math.round(state.volume*100)+'" data-volume> '+
 '<button class="btn btn-ghost btn-sm" data-mute aria-pressed="'+state.muted+'">'+(state.muted?"🔇 Unmute":"🔊 Mute")+"</button></div></div>"+
+section("Programme notes","A sample running order for today’s flagship conversation. "+sampleTag(),
+'<ul class="chapter-list">'+[["Opening","Welcome, the book of the week, and what listeners are reading"],["Reading","Amara Okafor reads the opening chapter of The Houses We Carry"],["Conversation","Family, oceans and the houses we carry — with Grace Agbaje"],["Your questions","Live audience Q&A, in the room and online"],["The shelf","One recommendation to take away, chosen by our guest"]].map(c=>'<li><span class="tc" style="width:auto;min-width:120px">'+c[0]+'</span><span>'+c[1]+"</span></li>").join("")+"</ul>"+
+'<p class="hint" style="margin-top:16px">Sample notes for the demo broadcast above. The real recordings on this page are the Spotify players, credited to their shows; Book Radio’s own live stream joins them soon.</p>')+
 section("Coming Up Next","",scheduleRows(4),"#/schedule","Full schedule");}
 function videoPage(sel){watchSel=(Number.isInteger(sel)&&WATCH_VIDEOS[sel])?sel:0;const v=WATCH_VIDEOS[watchSel];
 return detailHead("Watch \u00b7 Author Interviews","Author Interviews","Curated author interviews from YouTube \u2014 Book Radio\u2019s own live broadcasts are coming soon. Each video is credited to the channel that made it; press play and watch right here.")+
@@ -805,7 +1111,10 @@ toggleBtn(state.favs,"fav:video","\u2665 Favourited (this visit)","\u2661 Favour
 '<a class="btn btn-ghost btn-sm" href="#/interviews">All interviews</a></div>'+
 '<div class="card"><h3>About these interviews</h3><p>These six conversations were made by the channels credited on each video \u2014 Waterstones, Foyles, the Louisiana Channel, 92NY, the National Centre for Writing and The Tim Ferriss Show \u2014 and are shared here so Book Radio listeners can watch great author interviews in one place. They are not Book Radio productions, and the authors are not Book Radio guests. Our own live video broadcasts join them soon.</p></div></div>'+
 '<aside class="watch-rail" aria-label="More interviews"><h3>More interviews</h3><p class="meta" style="margin:0 0 10px">Six conversations to watch now. Choose one to play it in the player.</p>'+
-WATCH_VIDEOS.map(watchRailItem).join("")+"</aside></div></div>";}
+WATCH_VIDEOS.map(watchRailItem).join("")+"</aside></div>"+
+section("Watch together","Discussion questions for book clubs and classrooms, whichever interview you choose.",
+'<ol class="contents-list">'+["What did the author say about where the book began — and what surprised you?","Which answer would you read aloud to your book club, and why?","What question would you ask if the author joined your next live session?","Which book mentioned in the conversation goes on your reading list first?"].map((q,i)=>'<li><span class="no">'+(i+1)+'</span><span><strong>'+esc(q)+"</strong></span></li>").join("")+"</ol>"+
+'<p class="hint" style="margin-top:16px">These interviews were made by the channels credited on each video. Book Radio’s own live video broadcasts join them soon — see <a href="#/interviews">Interviews</a> for the demo archive.</p>')+"</div>";}
 const chips=(opts,cur,attr)=>'<div class="chips" role="group">'+opts.map(o=>'<button class="chip '+(o===cur?"on":"")+'" data-'+attr+'="'+esc(o)+'" aria-pressed="'+(o===cur)+'">'+esc(o)+"</button>").join("")+"</div>";
 const detailHead=(kicker,title,lede,cls)=>'<div class="wrap"><div class="detail-head"><p class="detail-kicker">'+kicker+"</p><h1"+(cls?' class="'+cls+'"':"")+">"+title+'</h1>'+(lede?'<p class="lede2">'+lede+"</p>":"")+"</div>";
 function showsPage(f){f=f||"All";const list=SHOWS.filter(s=>f==="All"||s.genre===f);
@@ -819,11 +1128,15 @@ return detailHead("Show · "+esc(s.genre),esc(s.title),esc(s.body))+
 '<div class="actions">'+toggleBtn(state.follows,"follow:show:"+s.id,"Following (this visit)","Follow show")+shareBlock(s.title+" on Book Radio")+
 '<button class="btn btn-ghost btn-sm" data-rss>Podcast / RSS</button></div><div data-rss-out></div>'+
 '<h2 class="font-d">Recent guests</h2><p class="meta">'+[...new Set(eps.map(e=>e.guest))].join(" · ")+"</p></div></div>"+
+section("Inside the programme","A sample running order, so listeners know the shape of the hour. "+sampleTag(),
+'<ul class="chapter-list">'+[["Opening","Welcome, the book of the week, and what listeners are reading"],["The conversation","Guest interview with readings from the featured book"],["Listeners’ questions","Live questions from the audience, in the room and online"],["The shelf","One recommendation to take away — every episode ends with a book"]].map(c=>'<li><span class="tc" style="width:auto;min-width:120px">'+c[0]+'</span><span>'+c[1]+"</span></li>").join("")+"</ul>"+
+'<p class="hint" style="margin-top:16px">Hosted by '+esc(s.host)+' · '+esc(s.schedule)+' station time (Africa/Lagos). Past guests include '+[...new Set(eps.map(e=>e.guest))].join(", ")+' (demo catalogue).</p>')+
 section("Episodes","",' <div class="grid" style="gap:12px">'+(eps.length?eps.map(epRow).join(""):'<div class="empty">No episodes yet.</div>')+"</div>")+"</div>";}
 function schedulePage(tab){tab=tab||"Today";
 const rows=tab==="Today"?scheduleRows(8):'<div class="grid g2">'+SHOWS.map((s,i)=>{const d=new Date(Date.now()+i*86400000);return '<div class="card"><p class="meta">'+fmtDate(d)+" · "+esc(s.schedule)+'</p><h3><a href="#/show/'+s.id+'" style="text-decoration:none">'+esc(s.title)+'</a></h3><p class="meta">with '+esc(s.host)+" · "+esc(s.genre)+"</p><p>"+esc(s.body)+"</p></div>";}).join("")+"</div>";
 return detailHead("Programme guide","Schedule","Times shown in your timezone, with station time (Africa/Lagos) where it matters. Reminders on this public page last for your visit only.")+
-chips(["Today","This Week"],tab,"schedtab")+rows+"</div>";}
+chips(["Today","This Week"],tab,"schedtab")+rows+
+'<div class="band band-light"><h2>Never miss a conversation</h2><p>Set a reminder for your visit above, copy programme details to your calendar, and join the Book Radio Letter for the week ahead — new books, interviews, events and book-club picks.</p><a class="btn btn-navy" href="#/events">Upcoming events</a> <a class="btn btn-ghost" href="#/clubs">Book clubs</a></div></div>';}
 function authorsPage(f){f=f||{};const genre=f.genre||"All",country=f.country||"All",lang=f.lang||"All",sort=f.sort||"Featured";
 let list=AUTHORS.filter(a=>(genre==="All"||a.genre===genre)&&(country==="All"||a.country===country)&&(lang==="All"||a.language===lang));
 if(sort==="Most followed")list=[...list].sort((a,b)=>b.followers-a.followers);
@@ -842,6 +1155,10 @@ return detailHead("Author · "+esc(a.genre),esc(a.title),esc(a.body))+
 section("Books by "+esc(a.title),"",'<div class="grid g3">'+books.map(bookCard).join("")+"</div>")+
 section("Interviews &amp; Episodes","",'<div class="grid" style="gap:12px">'+(eps.length?eps.map(epRow).join(""):'<div class="empty">No episodes yet.</div>')+"</div>")+
 (evs.length?section("Appearances &amp; Events","",'<div class="grid g3">'+evs.map(eventCard).join("")+"</div>"):"")+
+section("In conversation","A sample of how author features read on Book Radio. "+sampleTag(),
+(()=>{const v=INTERVIEWS.find(x=>x.guestId===a.id);return (v?'<blockquote class="pullquote">\u201C'+esc(v.quote)+'\u201D<footer class="meta" style="margin-top:8px">— '+esc(a.title)+', in conversation with '+esc(v.host)+' (sample interview)</footer></blockquote>':"")+
+'<div class="prose"><p>'+esc(a.body)+' In a full Book Radio feature, '+esc(a.title)+' talks about the writing life in '+esc(a.country)+', the books that formed them, and the readers they write for — with readings from '+(fb?'<em>'+esc(fb.title)+'</em>':"their work")+' and questions from listeners.</p>'+
+'<p>Sample Q&amp;A: <strong>Where does a story begin?</strong> With a single image I could not put down. <strong>What should a new reader start with?</strong> '+(fb?'<em>'+esc(fb.title)+'</em> — it is the door into everything else.':"The newest book; it is the door into everything else.")+' <strong>What are you reading now?</strong> Always something outside my own genre — that is where the surprises live.</p></div>';})())+
 '<p class="hint">Website and social links appear here once the author adds them in the full platform.</p></div>';}
 function booksPage(f){f=f||{};const q=f.q||"",genre=f.genre||"All";
 const list=BOOKS.filter(b=>(genre==="All"||b.genre===genre)&&fuzzy(q,b.title+" "+b.author+" "+b.body));
@@ -857,7 +1174,12 @@ return detailHead("Book · "+esc(b.genre),esc(b.title),'by <a href="#/author/'+b
 '<div class="actions">'+toggleBtn(state.saved,"save:book:"+b.id,"Saved (this visit)","Save book")+shareBlock(b.title+" by "+b.author+" on Book Radio")+"</div>"+
 '<p class="hint">Buy links appear here when the author or publisher supplies them. Book Radio accepts PayPal, Skrill, Sentz and Wise for international readers, plus Visa, Mastercard, Verve, bank transfer, USSD and mobile money in Nigeria — <a href="#/membership">see payment methods</a>.</p></div></div>'+
 section("Related Interviews &amp; Episodes","",'<div class="grid" style="gap:12px">'+(eps.length?eps.map(epRow).join(""):'<div class="empty">No episodes yet.</div>')+"</div>")+
-(evs.length?section("Related Events","",'<div class="grid g3">'+evs.map(eventCard).join("")+"</div>"):"")+"</div>";}
+(evs.length?section("Related Events","",'<div class="grid g3">'+evs.map(eventCard).join("")+"</div>"):"")+
+section("Reading guide","Sample discussion questions — for book clubs, classrooms and curious readers. "+sampleTag(),
+'<ol class="contents-list">'+["What does the opening page promise, and how does the book keep that promise?","Which scene would you read aloud to persuade a friend — and why that one?","What question would you ask "+b.author+" in a live Book Radio Q&A?","If this book were paired with one other title on the Editor’s Shelf, which would you choose?"].map((q,i)=>'<li><span class="no">'+(i+1)+'</span><span><strong>'+esc(q)+"</strong></span></li>").join("")+"</ol>"+
+(()=>{const r=EDITORIAL.find(a=>a.category==="Book Reviews"&&a.title.includes(b.title));const rel=BOOKS.filter(x=>x.id!==b.id&&x.genre===b.genre).slice(0,3);
+return (r?'<div class="card" style="margin-top:28px"><p class="eyebrow">From our review · Sample</p><blockquote class="pullquote" style="margin:18px 0">\u201C'+esc(r.pull)+'\u201D</blockquote><p class="meta">by '+esc(r.author)+' · <a href="#/editorial/'+r.id+'">Read the full sample review</a></p></div>':"")+
+(rel.length?'<h3 class="font-d" style="margin-top:36px">Readers also gathered around</h3><div class="grid g3">'+rel.map(bookCard).join("")+"</div>":"");})())+"</div>";}
 function episodesPage(cat){cat=cat||"All";const list=EPISODES.filter(e=>cat==="All"||e.category===cat);
 return detailHead("Listen again","Episodes &amp; Podcasts","Twenty demo episodes across interviews, reviews, readings, launches and workshops.")+
 chips(["All",...EP_CATS],cat,"epcat")+
@@ -869,10 +1191,14 @@ return detailHead("Episode · "+esc(e.category),esc(e.title),esc(e.body))+
 '<div class="card" style="background:var(--navy);color:var(--cream)"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="play-big" data-play aria-label="Play episode preview">'+(state.playing?"❚❚":"▶")+"</button>"+wave(30)+'<span class="meta" style="color:#CBD6BF">Demo episode preview — audio plays in the full platform.</span></div></div>'+
 '<div class="actions">'+toggleBtn(state.saved,"save:episode:"+e.id,"Saved (this visit)","Save episode")+shareBlock(e.title+" on Book Radio")+
 '<button class="btn btn-ghost btn-sm" data-rss>Podcast / RSS</button></div><div data-rss-out></div>'+
-'<h2 class="font-d">Transcript (sample)</h2><div class="card"><pre style="white-space:pre-wrap;font-family:inherit;margin:0">'+esc(e.transcript)+"</pre></div></div>";}
+section("Show notes","What this sample episode covers.",
+'<ul class="ticks">'+e.notes.map(n=>"<li>"+esc(n)+"</li>").join("")+"</ul>"+
+'<h3 class="font-d" style="margin-top:30px">Chapters</h3><ul class="chapter-list">'+e.chapters.map(ch=>'<li><span class="tc">'+ch[0]+"</span><span>"+esc(ch[1])+"</span></li>").join("")+"</ul>")+
+'<h2 class="font-d">Transcript (sample)</h2><div class="card"><pre style="white-space:pre-wrap;font-family:inherit;margin:0">'+esc(e.transcript)+"</pre></div>"+
+section("More episodes","",'<div class="grid" style="gap:12px">'+EPISODES.filter(x=>x.id!==e.id&&(x.showId===e.showId||x.category===e.category)).slice(0,3).map(epRow).join("")+"</div>","#/episodes","All episodes")+"</div>";}
 function eventsPage(type){type=type||"All";const types=["All",...new Set(EVENTS.map(e=>e.type))];
 const list=EVENTS.filter(e=>type==="All"||e.type===type);
-return detailHead("Gather","Events","Author interviews, book launches, poetry readings, writing workshops and live book clubs. Demo events with illustrative dates.")+
+return detailHead("Gather","Events","Author interviews, book launches, poetry readings, writing workshops, publisher panels and live book clubs — each with a sample running order. Demo events with illustrative dates.")+
 chips(types,type,"eventtype")+
 (list.length?'<div class="grid g3">'+list.map(eventCard).join("")+"</div>":'<div class="empty">No events of this type yet.</div>')+"</div>";}
 function eventDetail(id){const e=EVENTS.find(x=>x.id===id);if(!e)return notFound("event");
@@ -880,26 +1206,44 @@ const d=new Date(Date.now()+e.daysAhead*86400000);
 return detailHead("Event · "+esc(e.type),esc(e.title),esc(e.body))+
 '<div class="kv"><div><b>Date</b>'+fmtDate(d)+"</div><div><b>Your time</b>"+fmtTime(d)+'</div><div><b>Station time</b>'+d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit",timeZone:"Africa/Lagos"})+" (Africa/Lagos)</div><div><b>Host</b>"+esc(e.host)+"</div><div><b>Guest</b>"+esc(e.guest)+"</div><div><b>Starts</b>"+countdown(d.getTime())+"</div></div>"+
 '<div class="actions">'+toggleBtn(state.reminders,"reminder:event:"+e.id,"🔔 Reminder set (this visit)","🔔 Remind me")+shareBlock(e.title+" on Book Radio")+"</div>"+
+(e.agenda?section("What to expect","A sample running order for this demo event — bring the book, bring a question.",
+'<ol class="contents-list">'+e.agenda.map((a,i)=>'<li><span class="no">'+(i+1)+'</span><span><strong>'+esc(a)+"</strong></span></li>").join("")+"</ol>"+
+'<p class="hint" style="margin-top:16px">Format: '+esc(e.format||"Live on Book Radio")+(e.book?' · Featured book: <em class="book-title">'+esc(e.book)+"</em>":"")+". Recordings join the episode library afterwards, and highlights are written up in Past Events.</p>"):"")+
 '<h2 class="font-d">Register your interest</h2><p class="hint">On this public page nothing is submitted or saved — prepare your registration, then copy, download or email it to us.</p>'+
 '<p class="hint">If this event carries a ticket price, you will be able to pay by PayPal, Skrill, Sentz or Wise internationally, or by card (Visa, Mastercard, Verve), bank transfer, USSD or mobile money from Nigeria — <a href="#/membership">see payment methods</a>.</p>'+
 formHTML("event-registration",[{n:"name",l:"Your name",req:1},{n:"email",l:"Email address",type:"email",req:1},
 {n:"event",l:"Event",type:"select",opts:[e.title]},{n:"notes",l:"Anything we should know?",type:"textarea"}],"Prepare my registration")+"</div>";}
-function newsPage(){return detailHead("The newsroom","Literary News","Stories from the world of books. Demo articles, labelled as such.")+
-'<div class="grid g2">'+ARTICLES.map(a=>'<a class="card" href="#/article/'+a.id+'"><p class="meta">Literary News · '+fmtDate(new Date(Date.now()-a.daysAgo*86400000))+"</p><h3>"+esc(a.title)+"</h3><p>"+esc(a.body)+"</p>"+demoTag()+"</a>").join("")+"</div></div>";}
+function newsPage(){const lead=ARTICLES[0];
+return detailHead("The newsroom","Literary News","Stories from the world of books — broadcasting, publishing, poetry, children's reading and the reading life. Sample newsroom stories, labelled as such, each opening as a full article.")+
+sampleBanner("These are sample newsroom stories showing how literary news will read on Book Radio — no real-world events, figures or quotes are claimed.")+
+'<div class="lead-feature"><div><p class="eyebrow">Lead story · '+esc(lead.category)+'</p><h3><a href="#/article/'+lead.id+'">'+esc(lead.title)+'</a></h3>'+
+'<p class="standfirst">'+esc(lead.body)+'</p><blockquote class="pullquote">\u201C'+esc(lead.pull)+'\u201D</blockquote>'+
+'<p class="meta">By '+esc(lead.author)+" · "+fmtDate(new Date(Date.now()-lead.daysAgo*86400000))+" · "+lead.readMin+" min read "+sampleTag()+'</p>'+
+'<div class="actions"><a class="btn btn-gold btn-sm" href="#/article/'+lead.id+'">Read the story</a></div></div>'+
+'<div>'+magCover(MAGAZINE[0],true)+'<p class="meta" style="margin-top:12px">From the magazine: <a href="#/magazine">'+esc(MAGAZINE[0].title)+"</a> "+sampleTag()+"</p></div></div>"+
+'<div class="grid g2">'+ARTICLES.slice(1).map(a=>'<a class="card" href="#/article/'+a.id+'"><p class="meta">'+esc(a.category)+" · "+fmtDate(new Date(Date.now()-a.daysAgo*86400000))+" · "+a.readMin+' min read</p><h3>'+esc(a.title)+"</h3><p>"+esc(a.body)+'</p><p class="meta">by '+esc(a.author)+"</p>"+sampleTag()+"</a>").join("")+"</div></div>";}
 function articleDetail(id){const a=ARTICLES.find(x=>x.id===id);if(!a)return notFound("article");
-return detailHead("Literary News",esc(a.title),esc(a.body))+
-'<p class="meta">By '+esc(a.author)+" · "+fmtDate(new Date(Date.now()-a.daysAgo*86400000))+" "+demoTag()+"</p>"+
-'<div class="prose"><p>This is a demo article in the Book Radio newsroom, showing how editorial stories will read. In the full platform, editors publish literary news here with author bylines, related books and episodes, and corrections where needed.</p>'+
-"<p>The Book Radio newsroom covers new releases, translated fiction, publishing, prizes, festivals and the reading life — always linking the story back to the authors, books and conversations you can hear on air.</p></div>"+
-'<div class="actions">'+shareBlock(a.title+" — Book Radio Literary News")+'</div><p><a href="#/news">← All literary news</a></p></div>';}
-function clubsPage(){return detailHead("Read together","Book Clubs","Public and private reading groups meeting live on Book Radio. Demo clubs.")+
-'<div class="grid g3">'+CLUBS.map(c=>'<a class="card" href="#/club/'+c.id+'"><p class="meta">'+esc(c.genre)+" · "+esc(c.visibility)+'</p><h3>'+esc(c.title)+'</h3><p>Now reading <em class="book-title" style="font-size:19px">'+esc(c.currentBook)+"</em></p><p class=\"meta\">"+c.members+" members · next meeting "+fmtDate(new Date(Date.now()+c.daysAhead*86400000))+"</p>"+demoTag()+"</a>").join("")+"</div></div>";}
+const more=ARTICLES.filter(x=>x.id!==a.id).slice(0,3);
+return detailHead("Literary News · "+esc(a.category),esc(a.title),esc(a.body))+
+'<p class="meta">By '+esc(a.author)+" · "+fmtDate(new Date(Date.now()-a.daysAgo*86400000))+" · "+a.readMin+" min read "+sampleTag()+'</p>'+
+proseHTML(a.text,a.pull)+
+'<div class="actions">'+shareBlock(a.title+" — Book Radio Literary News")+'<a class="btn btn-ghost btn-sm" href="#/news">← All literary news</a><a class="btn btn-ghost btn-sm" href="#/editorial">Editorial desk</a></div>'+
+section("More from the newsroom","",'<div class="grid g3">'+more.map(x=>'<a class="card" href="#/article/'+x.id+'"><p class="meta">'+esc(x.category)+" · "+x.readMin+' min read</p><h3>'+esc(x.title)+"</h3><p>"+esc(x.body)+"</p>"+sampleTag()+"</a>").join("")+"</div>","#/news","All news")+"</div>";}
+function clubsPage(){return detailHead("Read together","Book Clubs","Public and private reading groups meeting live on Book Radio — with shared schedules, discussion prompts and sample discussions so no meeting starts from silence. Demo clubs, labelled.")+
+sampleBanner("Sample clubs with sample discussions — member names in discussions are sample members, showing how club pages will feel.")+
+'<div class="grid g3">'+CLUBS.map(c=>'<a class="card" href="#/club/'+c.id+'"><p class="meta">'+esc(c.genre)+" · "+esc(c.visibility)+'</p><h3>'+esc(c.title)+'</h3><p>Now reading <em class="book-title" style="font-size:19px">'+esc(c.currentBook)+"</em></p><p>"+esc(c.body)+"</p><p class=\"meta\">"+c.members+" members · "+esc(c.cadence)+"<br>Next meeting "+fmtDate(new Date(Date.now()+c.daysAhead*86400000))+"</p>"+sampleTag()+"</a>").join("")+"</div>"+
+'<div class="band"><h2>Start a book club</h2><p>Choose a book, a cadence and a host — we will help you gather readers. Tell us about the club you imagine, from a poetry circle to a family story hour.</p><a class="btn btn-gold" href="#/contact">Propose a club</a></div></div>';}
 function clubDetail(id){const c=CLUBS.find(x=>x.id===id);if(!c)return notFound("club");
 const book=BOOKS.find(b=>b.title===c.currentBook);
 return detailHead("Book club · "+esc(c.genre),esc(c.title),esc(c.body))+
-'<div class="kv"><div><b>Current book</b>'+(book?'<a class="book-title" style="font-size:20px" href="#/book/'+book.id+'">'+esc(c.currentBook)+"</a>":'<span class="book-title" style="font-size:20px">'+esc(c.currentBook)+"</span>")+"</div><div><b>Members</b>"+c.members+"</div><div><b>Visibility</b>"+esc(c.visibility)+"</div><div><b>Moderator</b>"+esc(c.moderator)+"</div><div><b>Next meeting</b>"+fmtDate(new Date(Date.now()+c.daysAhead*86400000))+"</div></div>"+
+'<div class="kv"><div><b>Current book</b>'+(book?'<a class="book-title" style="font-size:20px" href="#/book/'+book.id+'">'+esc(c.currentBook)+"</a>":'<span class="book-title" style="font-size:20px">'+esc(c.currentBook)+"</span>")+"</div><div><b>Members</b>"+c.members+" (demo)</div><div><b>Visibility</b>"+esc(c.visibility)+"</div><div><b>Moderator</b>"+esc(c.moderator)+"</div><div><b>Cadence</b>"+esc(c.cadence)+"</div><div><b>Next meeting</b>"+fmtDate(new Date(Date.now()+c.daysAhead*86400000))+"</div><div><b>Reading progress</b>"+esc(c.progress)+"</div></div>"+
 '<div class="actions">'+toggleBtn(state.follows,"follow:club:"+c.id,"Joined (this visit)","Join club")+shareBlock(c.title+" book club on Book Radio")+"</div>"+
-'<p class="hint">Club discussion, meeting rooms and member lists run in the full platform. Joining here lasts for this visit only.</p></div>';}
+section("Discussion prompts for the next meeting","Published in advance, so everyone arrives with something to say.",
+'<ol class="contents-list">'+c.prompts.map((q,i)=>'<li><span class="no">'+(i+1)+'</span><span><strong>'+esc(q)+"</strong></span></li>").join("")+"</ol>")+
+section("From the discussion","A sample of how members talk between live sessions. "+sampleTag(),
+c.posts.map(post=>'<div class="post"><h3>'+esc(post[0])+'</h3><p>'+esc(post[1])+"</p></div>").join("")+
+'<p class="hint" style="margin-top:18px">Club discussion, meeting rooms and member lists run in the full platform. Joining here lasts for this visit only.</p>')+
+section("More book clubs","",'<div class="grid g3">'+CLUBS.filter(x=>x.id!==c.id).slice(0,3).map(x=>'<a class="card" href="#/club/'+x.id+'"><p class="meta">'+esc(x.genre)+'</p><h3>'+esc(x.title)+'</h3><p>Now reading <em class="book-title" style="font-size:19px">'+esc(x.currentBook)+"</em></p>"+sampleTag()+"</a>").join("")+"</div>","#/clubs","All clubs")+"</div>";}
 function pastEventsPage(type){type=type||"All";const types=["All",...new Set(PAST_EVENTS.map(e=>e.type))];
 const list=PAST_EVENTS.filter(e=>type==="All"||e.type===type);
 return detailHead("The archive","Past Events","Launch nights, live interviews, poetry readings, workshops and panels — recaps, highlights and recordings from events already held. Demo archive with illustrative dates.")+
@@ -915,13 +1259,27 @@ return detailHead("Past event · "+esc(e.type),esc(e.title),esc(e.body))+
 '<div class="kv"><div><b>Date</b>'+fmtDate(d)+"</div><div><b>Venue</b>"+esc(e.venue)+", "+esc(e.city)+"</div><div><b>Host</b>"+esc(e.host)+"</div><div><b>Guest</b>"+esc(e.guest)+"</div><div><b>Featured book</b>"+esc(e.book)+"</div><div><b>Attendance / reach</b>"+e.attendance.toLocaleString()+" (demo)</div></div>"+
 '<div class="actions"><a class="btn btn-gold" href="#/episode/'+e.episodeId+'">▶ Listen to the recording</a><a class="btn btn-ghost" href="#/video">Watch author interviews</a>'+shareBlock(e.title+" — Book Radio past event")+"</div>"+
 '<h2 class="font-d">Highlights</h2><ul class="ticks">'+e.highlights.map(h=>"<li>"+esc(h)+"</li>").join("")+"</ul>"+
-'<div class="prose"><h2>Recap</h2><p>'+esc(e.body)+' Hosted by '+esc(e.host)+' with '+esc(e.guest)+', the session was recorded for the Book Radio episode library'+(ep?' — hear it as <a href="#/episode/'+ep.id+'">'+esc(ep.title)+"</a>":"")+'.</p><p class="hint">Demo recap — real event reports, photography and recordings replace this archive as events are held.</p></div>'+
-'<h2 class="font-d">From the evening</h2><div class="photo-strip">'+["The reading","In conversation","Audience questions","The signing"].map((c,i)=>'<div class="photo-tile" style="background:'+PALETTE[(e.id+i)%PALETTE.length]+'">'+c+'<br><span style="font-weight:400;font-size:11.5px">Photo added with real event coverage</span></div>').join("")+"</div>"+
+'<div class="prose"><h2>Recap</h2><p>'+esc(e.body)+' Hosted by '+esc(e.host)+' with '+esc(e.guest)+', the session was recorded for the Book Radio episode library'+(ep?' — hear it as <a href="#/episode/'+ep.id+'">'+esc(ep.title)+"</a>":"")+'.</p>'+
+'<p>The evening opened with a reading, moved into conversation, and gave the last word to the audience — questions from the room and from listeners online, answered in full. That shape is deliberate: a Book Radio event is a gathering first and a broadcast second, even when the gathering spans continents.</p>'+
+'<p>Sample audience notes: \u201CI came for the book and stayed for the questions.\u201D \u201CThe reading alone was worth the evening — then the conversation doubled it.\u201D \u201CMy book club listened together and argued happily for an hour afterwards.\u201D</p>'+
+'<p class="hint">Sample recap with sample audience notes — real event reports, photography and recordings replace this archive as events are held. Attendance shown is demo data.</p></div>'+
+'<h2 class="font-d">From the evening</h2><div class="photo-strip">'+["The reading","In conversation","Audience questions","The signing"].map((c,i)=>'<div class="photo-tile" style="background:'+PALETTE[(e.id+i)%PALETTE.length]+'">'+c+'<br><span style="font-weight:400;font-size:11.5px">Sample caption — real photography joins with event coverage</span></div>').join("")+"</div>"+
 (related.length?section("More from the archive","",'<div class="grid g3">'+related.map(pastEventCard).join("")+"</div>","#/past-events","All past events"):"")+"</div>";}
 function teamPage(){const depts=[...new Set(TEAM.map(t=>t.dept))];
 return detailHead("The people behind the microphone","Our Team","Presenters, producers, editors and community leads — the team that brings authors, stories and readers together.")+
 '<div class="result" style="margin:0 0 8px"><strong>Meet the real team.</strong> <span class="hint">Fadare Grace, Grace Agbaje, Israel Agbaje and Israel Adediran lead Book Radio. A few additional profiles below are still clearly-labelled demo placeholders while the wider team is announced.</span></div>'+
 depts.map(d=>'<h2 class="dept-head">'+esc(d)+'</h2><div class="grid '+(d==="Leadership"?"g3":"g3")+'">'+TEAM.filter(t=>t.dept===d).map(teamCard).join("")+"</div>").join("")+
+section("A day in the studio","Sample running order for a broadcast day, showing how the team works together. "+sampleTag(),
+'<div class="timeline">'+[["Morning","Programming and production shape the day: guests confirmed, running orders written, books on every desk."],
+["Midday","Recordings and magazine work — interviews edited, reviews filed, the children’s corner chosen."],
+["Afternoon","Book clubs and events prepared: prompts published, questions gathered, hosts briefed."],
+["Evening","Live on air: the flagship conversation, audience questions, and the episode prepared for the library."]]
+.map(t=>'<div class="tl-row"><div class="tl-when">'+t[0]+'</div><div><p>'+t[1]+"</p></div></div>").join("")+"</div>")+
+section("Roles we are growing","Sample role descriptions — the wider team is announced as Book Radio grows. "+sampleTag(),
+'<div class="grid g3">'+[["Presenters & hosts","Warm, curious interviewers who give authors a full hour and readers a gathering place."],
+["Producers & editors","Running orders, recordings, transcripts, reviews and the magazine, end to end."],
+["Community hosts","Book-club moderators and event hosts who keep discussion kind, specific and lively."]]
+.map(r=>'<div class="card"><h3>'+r[0]+'</h3><p>'+r[1]+'</p>'+sampleTag()+"</div>").join("")+"</div>")+
 '<div class="band"><h2>Join the team</h2><p>Presenters, producers, editors and community hosts — tell us what you would bring to Book Radio.</p><a class="btn btn-gold" href="#/contact">Get in touch</a></div></div>';}
 function interviewsPage(cat){cat=cat||"All";const f=INTERVIEWS[0];
 const list=INTERVIEWS.filter(v=>cat==="All"||v.category===cat);
@@ -942,38 +1300,76 @@ return detailHead("Interview · "+esc(v.category),esc(v.title),esc(v.body))+
 '<div class="kv"><div><b>Guest</b><a href="#/author/'+v.guestId+'">'+esc(v.guest)+'</a></div><div><b>Book</b><a href="#/book/'+v.bookId+'">'+esc(v.book)+"</a></div><div><b>Host</b>"+esc(v.host)+"</div><div><b>Date</b>"+fmtDate(new Date(Date.now()-v.daysAgo*86400000))+"</div><div><b>Duration</b>"+v.durationMin+" min</div><div><b>Format</b>Audio · Video · Transcript</div></div>"+
 '<div class="card" style="background:var(--navy);color:var(--cream)"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="play-big" data-play aria-label="Play interview preview">'+(state.playing?"❚❚":"▶")+"</button>"+wave(30)+'<span class="meta" style="color:#CBD6BF">Demo interview preview — full audio and video play in the full platform.</span></div></div>'+
 '<div class="actions"><a class="btn btn-gold" href="#/episode/'+v.episodeId+'">Open episode &amp; transcript</a><a class="btn btn-ghost" href="#/video">Watch author interviews</a>'+shareBlock(v.title+" — Book Radio interview")+"</div>"+
-'<div class="prose"><h2>About this conversation</h2><p>'+esc(v.body)+' '+esc(v.host)+' talks with '+esc(v.guest)+' about <em>'+esc(v.book)+'</em> — where it began, how it was written, and the readers it was written for.</p></div>'+
+'<div class="prose"><h2>About this conversation</h2><p>'+esc(v.body)+' '+esc(v.host)+' talks with '+esc(v.guest)+' about <em>'+esc(v.book)+'</em> — where it began, how it was written, and the readers it was written for.</p>'+
+'<h2>From the conversation</h2><p><strong>'+esc(v.host)+':</strong> Where did <em>'+esc(v.book)+'</em> begin?</p><p><strong>'+esc(v.guest)+':</strong> With a single image I could not put down — everything else was learning to listen to it.</p>'+
+'<p><strong>'+esc(v.host)+':</strong> What do you hope a reader carries away?</p><p><strong>'+esc(v.guest)+':</strong> A question, I hope. The best books send you back into your own life looking at it differently.</p>'+
+'<p class="hint">Sample Q&amp;A excerpt — the full transcript joins the episode library in the full platform.</p></div>'+
+section("Key topics","",'<ul class="ticks"><li>The origins of <em>'+esc(v.book)+'</em> and the image behind it</li><li>Craft, process and the writing life</li><li>Readings chosen by the author</li><li>Listeners’ questions and what to read next</li></ul>')+
 (more.length?section("More "+esc(v.category).toLowerCase(),"",'<div class="grid g3">'+more.map(interviewCard).join("")+"</div>","#/interviews","All interviews"):"")+"</div>";}
+const featureRow=(m,f,i)=>'<a class="toc-link" href="#/issue/'+m.id+"/"+i+'"><span class="no">'+(i+1)+'</span><span class="toc-main"><span class="eyebrow">'+esc(f.kicker)+'</span><h3>'+esc(f.title)+'</h3><p>'+esc(f.standfirst)+'</p><span class="meta">by '+esc(f.author)+' · '+f.readMin+' min read</span></span>'+sampleTag()+"</a>";
 function magazinePage(){const cur=MAGAZINE[0];
-return detailHead("The Book Radio Magazine","Magazine","Cover stories, interviews, essays and reviews — the station in print form. Demo issues shown until the first real edition.")+
-'<div class="split" style="align-items:start"><div>'+magCover(cur)+'</div><div><p class="meta" style="text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--accent)">Current issue · '+esc(cur.date.toLocaleDateString(undefined,{month:"long",year:"numeric"}))+'</p>'+
-'<h2 class="font-d" style="font-size:clamp(26px,4.5vw,36px);margin:8px 0">'+esc(cur.title)+'</h2><p class="lede2">'+esc(cur.body)+'</p>'+
-'<h3 class="font-d">In this issue</h3><ol class="contents-list">'+cur.stories.map((x,i)=>'<li><span class="no">'+(i+1)+'</span><span><strong>'+esc(x)+'</strong><br><span class="meta">Cover story · read in the issue</span></span></li>').join("")+"</ol>"+
-'<div class="actions"><a class="btn btn-gold" href="#/issue/'+cur.id+'">Read this issue</a><a class="btn btn-ghost" href="#/editorial">Editorial pages</a></div></div></div>'+
-section("Issue Archive","Every edition of the magazine, newest first.",'<div class="grid g4">'+MAGAZINE.map(m=>'<a class="card" href="#/issue/'+m.id+'" style="padding:12px">'+magCover(m,true)+'<p class="meta" style="margin-top:12px">'+esc(m.label)+" · "+esc(m.date.toLocaleDateString(undefined,{month:"long",year:"numeric"}))+"</p>"+demoTag()+"</a>").join("")+"</div>")+
+return detailHead("The Book Radio Magazine","Magazine","Cover stories, interviews, essays, reviews, poetry and a children's corner — the station in print form. The issues below are complete sample editions, clearly labelled, until the first real edition.")+
+sampleBanner("This is a full sample current issue with readable sample articles, plus three sample archive issues — showing exactly how the Book Radio Magazine will look. Nothing here is presented as a real published edition.")+
+'<div class="split" style="align-items:start"><div>'+magCover(cur)+
+'<p class="meta" style="margin-top:14px;text-align:center">'+sampleTag()+' Sample cover · designed in the Book Radio palette</p></div>'+
+'<div><p class="meta" style="text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--accent)">Current sample issue · '+esc(cur.date.toLocaleDateString(undefined,{month:"long",year:"numeric"}))+'</p>'+
+'<h2 class="font-d" style="font-size:clamp(30px,4.8vw,42px);margin:8px 0">'+esc(cur.title)+'</h2>'+
+'<p class="lede2">'+esc(cur.theme)+'.</p><p>'+esc(cur.body)+'</p>'+
+'<h3 class="font-d" style="margin-top:28px">From the editor</h3><p style="color:var(--dim);line-height:1.8">'+esc(cur.editorNote.split(". ").slice(0,2).join(". ")+".")+'</p>'+
+'<div class="actions"><a class="btn btn-gold" href="#/issue/'+cur.id+'">Read this sample issue</a><a class="btn btn-ghost" href="#/editorial">Editorial pages</a></div></div></div>'+
+section("In This Issue","Every feature opens as a full sample article — cover story, community feature, poetry, review, children's corner, publishing and a reading list.",
+cur.features.map((f,i)=>featureRow(cur,f,i)).join(""))+
+section("Departments","The regular corners of every Book Radio Magazine issue.",
+'<div class="grid g3">'+[["The Editor's Letter","Fadare Grace opens each issue — start with Why we gather around stories.","#/editorial/1"],
+["Reviews","Sample reviews of catalogue books, from luminous sagas to patient Nordic noir.","#/editorial"],
+["Children's Corner","Stories to read aloud tonight, with questions for young readers.","#/issue/"+cur.id+"/4"],
+["Poetry at Dusk","New voices from our open mics, introduced with a poem each.","#/issue/"+cur.id+"/2"],
+["Publishing Insight","Editors, campaigns and how books find their readers.","#/editorial"],
+["Reading Lists","Trusted shelves from the Editor's Shelf — journeys, poetry, debuts.","#/editorial"]]
+.map(d=>'<a class="card" href="'+d[2]+'"><h3>'+d[0]+'</h3><p>'+d[1]+'</p>'+sampleTag()+"</a>").join("")+"</div>")+
+section("Issue Archive","Every sample edition of the magazine, newest first — each with its own contents to read.",
+'<div class="grid g4">'+MAGAZINE.map(m=>'<a class="card" href="#/issue/'+m.id+'" style="padding:12px">'+magCover(m,true)+'<p class="meta" style="margin-top:12px">'+esc(m.label)+" · "+esc(m.date.toLocaleDateString(undefined,{month:"long",year:"numeric"}))+"<br>"+esc(m.theme)+"</p>"+sampleTag()+"</a>").join("")+"</div>")+
+'<div class="band"><h2>Next issue, in preparation</h2><p>Sample teaser: a cover conversation on writing home, the debut writers to watch, a children’s corner for the holidays, and the reading list our book clubs asked for. The Book Radio Letter announces each issue first.</p><a class="btn btn-gold" href="#/editorial">Read the editorial desk</a></div>'+
 newsletterBlock()+"</div>";}
 function issuePage(id){const m=MAGAZINE.find(x=>x.id===id);if(!m)return notFound("magazine issue");
-return detailHead("Magazine · "+esc(m.label),esc(m.title),esc(m.body))+
-'<div class="split" style="align-items:start"><div>'+magCover(m)+'</div><div><p class="meta">'+esc(m.date.toLocaleDateString(undefined,{month:"long",year:"numeric"}))+" "+demoTag()+'</p>'+
-'<h2 class="font-d" style="margin-top:6px">Contents</h2><ol class="contents-list">'+m.stories.map((x,i)=>'<li><span class="no">'+(i+1)+'</span><span><strong>'+esc(x)+'</strong><br><span class="meta">Read alongside the matching interview and editorial pages.</span></span></li>').join("")+"</ol>"+
-'<div class="actions"><a class="btn btn-gold" href="#/interviews">Interviews in this issue</a><a class="btn btn-ghost" href="#/editorial">Editorial</a>'+shareBlock("Book Radio Magazine — "+m.title)+"</div>"+
-'<p class="hint">Demo issue — the full magazine reader, with page-by-page articles, arrives with the first real edition.</p></div></div>'+
-section("More Issues","",'<div class="grid g4">'+MAGAZINE.filter(x=>x.id!==m.id).map(x=>'<a class="card" href="#/issue/'+x.id+'" style="padding:12px">'+magCover(x,true)+"</a>").join("")+"</div>","#/magazine","Magazine home")+"</div>";}
+return detailHead("Magazine · "+esc(m.label),esc(m.title),esc(m.theme)+". "+esc(m.body))+
+sampleBanner("Sample / demo issue — every article below is sample content, written to show the magazine's departments, bylines and reading experience.")+
+'<div class="split" style="align-items:start"><div>'+magCover(m)+
+'<p class="meta" style="margin-top:14px;text-align:center">'+esc(m.date.toLocaleDateString(undefined,{month:"long",year:"numeric"}))+" "+sampleTag()+'</p></div>'+
+'<div><h2 class="font-d" style="margin-top:6px">Editor\u2019s note</h2><p style="color:var(--dim);line-height:1.85">'+esc(m.editorNote)+'</p>'+
+'<div class="actions"><a class="btn btn-gold" href="#/issue/'+m.id+'/0">Start reading</a><a class="btn btn-ghost" href="#/magazine">Magazine home</a>'+shareBlock("Book Radio Magazine — "+m.title)+"</div></div></div>"+
+section("Contents","Tap any feature to read the full sample article.",
+m.features.map((f,i)=>featureRow(m,f,i)).join(""))+
+section("More Issues","",'<div class="grid g4">'+MAGAZINE.filter(x=>x.id!==m.id).map(x=>'<a class="card" href="#/issue/'+x.id+'" style="padding:12px">'+magCover(x,true)+'<p class="meta" style="margin-top:12px">'+esc(x.label)+" · "+esc(x.date.toLocaleDateString(undefined,{month:"long",year:"numeric"}))+"</p>"+sampleTag()+"</a>").join("")+"</div>","#/magazine","Magazine home")+"</div>";}
+function issueFeaturePage(id,idx){const m=MAGAZINE.find(x=>x.id===id);if(!m||!m.features[idx])return notFound("magazine article");
+const f=m.features[idx],next=m.features[idx+1];
+return detailHead("Magazine · "+esc(m.title)+" · "+esc(f.kicker),esc(f.title),esc(f.standfirst))+
+'<p class="meta">By '+esc(f.author)+" · "+esc(m.date.toLocaleDateString(undefined,{month:"long",year:"numeric"}))+" · "+f.readMin+" min read "+sampleTag()+' <span class="meta">Sample article from a demo issue</span></p>'+
+proseHTML(f.text,f.pull)+
+'<div class="actions">'+shareBlock(f.title+" — Book Radio Magazine")+
+(next?'<a class="btn btn-gold btn-sm" href="#/issue/'+m.id+"/"+(idx+1)+'">Next in this issue: '+esc(next.title)+" →</a>":"")+
+'<a class="btn btn-ghost btn-sm" href="#/issue/'+m.id+'">← Contents of '+esc(m.title)+'</a><a class="btn btn-ghost btn-sm" href="#/magazine">Magazine home</a></div>'+
+section("More from this issue","",m.features.map((x,i)=>i===idx?"":featureRow(m,x,i)).join(""))+"</div>";}
 function editorialPage(cat){cat=cat||"All";const letter=EDITORIAL[0];
 const list=EDITORIAL.filter(a=>cat==="All"||a.category===cat);
-return detailHead("From the editors","Editorial","Editor\u2019s letters, opinion, book reviews, essays and publishing insight. Demo articles, labelled as such.")+
-'<div class="band" style="margin-top:6px"><p class="meta" style="color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-weight:600">Editor\u2019s Letter</p><h2>'+esc(letter.title.replace("Editor's Letter: ",""))+'</h2><p>'+esc(letter.body)+'</p><p class="meta" style="color:#CBD6BF">by '+esc(letter.author)+" · "+fmtDate(new Date(Date.now()-letter.daysAgo*86400000))+'</p><a class="btn btn-gold" href="#/editorial/'+letter.id+'">Read the letter</a></div>'+
+return detailHead("From the editors","Editorial","Editor\u2019s letters, book reviews, essays, opinion, publishing insight and reading lists — full sample articles, clearly labelled, from the Book Radio editorial desk.")+
+sampleBanner("Every article below is a complete sample piece — reviews discuss the site's demo catalogue books, and bylines use real team members in their roles or clearly-labelled sample contributors.")+
+'<div class="band" style="margin-top:6px"><p class="meta" style="color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-weight:600">Editor\u2019s Letter · Sample</p><h2>'+esc(letter.title.replace("Editor's Letter: ",""))+'</h2><p>'+esc(letter.body)+'</p><p class="meta" style="color:#CBD6BF">by '+esc(letter.author)+", Founder &amp; Editor-in-Chief · "+fmtDate(new Date(Date.now()-letter.daysAgo*86400000))+" · "+letter.readMin+' min read</p><a class="btn btn-gold" href="#/editorial/'+letter.id+'">Read the letter</a></div>'+
 chips(["All",...new Set(EDITORIAL.map(a=>a.category))],cat,"editorialcat")+
-(list.length?'<div class="grid g3">'+list.map(editorialCard).join("")+"</div>":'<div class="empty">No articles in this category yet.</div>')+"</div>";}
+(list.length?'<div class="grid g3">'+list.map(editorialCard).join("")+"</div>":'<div class="empty">No articles in this category yet.</div>')+
+section("Reading Lists from the Editors","Trusted shelves, refreshed as the conversations move.",
+'<div class="grid g2">'+EDITORIAL.filter(a=>a.category==="Reading Lists").map(editorialCard).join("")+"</div>")+
+'<div class="band band-light"><h2>Write for the editorial desk</h2><p>Reviews, essays and reading lists from readers and writers are welcome in the full platform. Tell us what you would write — sample pitches help us shape the desk.</p><a class="btn btn-navy" href="#/contact">Pitch an idea</a></div></div>';}
 function editorialDetail(id){const a=EDITORIAL.find(x=>x.id===id);if(!a)return notFound("article");
-const more=EDITORIAL.filter(x=>x.id!==a.id).slice(0,3);
+const more=EDITORIAL.filter(x=>x.id!==a.id&&(x.category===a.category||x.category==="Reading Lists")).slice(0,3);
+const authorNote=a.author.startsWith("Sample")?"Sample contributor byline — guest writers join the editorial desk in the full platform.":
+esc(a.author)+" writes for the Book Radio editorial desk. This is a sample article in their role, showing how editorial pieces will read.";
 return detailHead("Editorial · "+esc(a.category),esc(a.title),esc(a.body))+
-'<p class="meta">By '+esc(a.author)+" · "+fmtDate(new Date(Date.now()-a.daysAgo*86400000))+" · "+a.readMin+" min read "+demoTag()+"</p>"+
-'<div class="prose"><p><strong>'+esc(a.body)+'</strong></p>'+
-"<p>This is a demo article from the Book Radio editorial desk, showing how reviews, essays and commentary will read. In the full platform, editors publish here with bylines, related books and episodes, and corrections where needed.</p>"+
-"<p>Every editorial piece connects back to the life of the station: the authors in conversation, the books on the shelves, the events in the archive and the readers gathered around them. That is the point of Book Radio — a book is never only a book; it is a conversation waiting to happen.</p></div>"+
-'<div class="actions">'+shareBlock(a.title+" — Book Radio Editorial")+'<a class="btn btn-ghost btn-sm" href="#/magazine">From the magazine</a></div>'+
-section("More from Editorial","",'<div class="grid g3">'+more.map(editorialCard).join("")+"</div>","#/editorial","All editorial")+"</div>";}
+'<p class="meta">By '+esc(a.author)+" · "+fmtDate(new Date(Date.now()-a.daysAgo*86400000))+" · "+a.readMin+" min read "+sampleTag()+'</p>'+
+proseHTML(a.text,a.pull)+
+'<div class="card" style="max-width:700px"><h3>About the author</h3><p>'+authorNote+'</p></div>'+
+'<div class="actions">'+shareBlock(a.title+" — Book Radio Editorial")+'<a class="btn btn-ghost btn-sm" href="#/magazine">From the magazine</a><a class="btn btn-ghost btn-sm" href="#/editorial">← All editorial</a></div>'+
+section("More from Editorial","",'<div class="grid g3">'+(more.length?more:EDITORIAL.filter(x=>x.id!==a.id).slice(0,3)).map(editorialCard).join("")+"</div>","#/editorial","All editorial")+"</div>";}
 function searchPage(q){q=q||"";
 const groups=[["Authors",AUTHORS.filter(a=>fuzzy(q,a.title+" "+a.genre+" "+a.country)),a=>authorCard(a)],
 ["Books",BOOKS.filter(b=>fuzzy(q,b.title+" "+b.author+" "+b.genre)),b=>bookCard(b)],
@@ -983,19 +1379,24 @@ const groups=[["Authors",AUTHORS.filter(a=>fuzzy(q,a.title+" "+a.genre+" "+a.cou
 ["Hosts",HOSTS.filter(h=>fuzzy(q,h.title)),h=>hostCard(h)],
 ["Publishers",PUBLISHERS.filter(p=>fuzzy(q,p.title)),p=>'<div class="card"><h3>'+esc(p.title)+'</h3><p>'+esc(p.body)+"</p>"+demoTag()+"</div>"],
 ["Genres",GENRES.filter(g=>fuzzy(q,g)),g=>'<a class="card" href="#/books"><h3>'+esc(g)+'</h3><p>Browse '+esc(g)+" books and shows.</p></a>"],
-["Articles",ARTICLES.filter(a=>fuzzy(q,a.title)),a=>'<a class="card" href="#/article/'+a.id+'"><h3>'+esc(a.title)+"</h3><p>"+esc(a.body)+"</p></a>"],
+["Literary News",ARTICLES.filter(a=>fuzzy(q,a.title+" "+a.category+" "+a.body)),a=>'<a class="card" href="#/article/'+a.id+'"><h3>'+esc(a.title)+"</h3><p>"+esc(a.body)+"</p>"+sampleTag()+"</a>"],
+["Book Clubs",CLUBS.filter(c=>fuzzy(q,c.title+" "+c.genre+" "+c.currentBook)),c=>'<a class="card" href="#/club/'+c.id+'"><h3>'+esc(c.title)+'</h3><p>Now reading '+esc(c.currentBook)+"</p>"+sampleTag()+"</a>"],
 ["Past Events",PAST_EVENTS.filter(e=>fuzzy(q,e.title+" "+e.type+" "+e.city+" "+e.guest)),e=>pastEventCard(e)],
 ["Our Team",TEAM.filter(t=>fuzzy(q,t.title+" "+t.role)),t=>teamCard(t)],
 ["Interviews",INTERVIEWS.filter(v=>fuzzy(q,v.title+" "+v.category)),v=>interviewCard(v)],
-["Magazine",MAGAZINE.filter(m=>fuzzy(q,m.title+" "+m.stories.join(" "))),m=>'<a class="card" href="#/issue/'+m.id+'"><h3>'+esc(m.title)+"</h3><p>"+esc(m.body)+"</p></a>"],
-["Editorial",EDITORIAL.filter(a=>fuzzy(q,a.title+" "+a.category+" "+a.author)),a=>editorialCard(a)]];
+["Magazine",MAGAZINE.filter(m=>fuzzy(q,m.title+" "+m.theme+" "+m.stories.join(" "))),m=>'<a class="card" href="#/issue/'+m.id+'"><h3>'+esc(m.title)+"</h3><p>"+esc(m.body)+"</p>"+sampleTag()+"</a>"],
+["Editorial",EDITORIAL.filter(a=>fuzzy(q,a.title+" "+a.category+" "+a.author+" "+a.body)),a=>editorialCard(a)]];
 const total=groups.reduce((n,g)=>n+g[1].length,0);
 return detailHead("Find anything","Search","Search authors, books, shows, episodes, events, past events, team, interviews, magazine, editorial and more — typos welcome.")+
 '<div class="toolbar"><input type="search" id="searchInput" list="suggestions" placeholder="Try an author, a book, a show…" value="'+esc(q)+'" aria-label="Search Book Radio" autocomplete="off">'+
 '<datalist id="suggestions">'+[...AUTHORS,...BOOKS,...SHOWS].map(x=>'<option value="'+esc(x.title)+'">').join("")+"</datalist></div>"+
 (q?'<p class="meta" role="status">'+total+" result"+(total===1?"":"s")+' for \u201C'+esc(q)+"\u201D</p>":"")+
-(q&&total===0?'<div class="empty"><h3>Nothing found</h3><p>Try a shorter word, or browse <a href="#/authors">authors</a>, <a href="#/books">books</a> and <a href="#/shows">shows</a>.</p></div>':
-groups.filter(g=>g[1].length).map(g=>section(g[0],"",'<div class="grid '+(g[0]==="Episodes"?"":"g3")+'" style="gap:12px">'+g[1].slice(0,6).map(g[2]).join("")+"</div>")).join(""))+"</div>";}
+(q&&total===0?'<div class="empty"><h3>Nothing found for \u201C'+esc(q)+'\u201D</h3><p>Try a shorter word, an author’s name, or a genre — or start from a collection below.</p></div>'+
+section("Popular right now","",'<div class="grid g3">'+[["#/magazine","The Storytelling Issue","Sample magazine, ready to read"],["#/editorial","Editorial desk","Reviews, essays & reading lists"],["#/clubs","Book clubs","Six clubs, prompts included"],["#/books","The catalogue","Fifteen titles with mockups"],["#/interviews","Interviews","Watch and listen"],["#/news","Literary News","From the newsroom"]].map(x=>'<a class="card" href="'+x[0]+'"><h3>'+x[1]+'</h3><p>'+x[2]+"</p></a>").join("")+"</div>"):
+(!q?section("Popular searches","Tap a topic, or type above — typos welcome.",
+'<div class="chips">'+["Amara Okafor","Poetry","Magazine","Book club","Mystery","Editor’s Letter","Children’s","Publishing","Translation","Reading list"].map(t=>'<button class="chip" data-searchq="'+esc(t)+'">'+esc(t)+"</button>").join("")+"</div>"+
+'<div class="grid g3">'+[["#/magazine","Magazine","Sample issues with full articles"],["#/editorial","Editorial","Letters, reviews & lists"],["#/discover","Discover","Collections for every reader"]].map(x=>'<a class="card" href="'+x[0]+'"><h3>'+x[1]+'</h3><p>'+x[2]+"</p></a>").join("")+"</div>"):
+groups.filter(g=>g[1].length).map(g=>section(g[0],"",'<div class="grid '+(g[0]==="Episodes"?"":"g3")+'" style="gap:12px">'+g[1].slice(0,6).map(g[2]).join("")+"</div>")).join("")))+"</div>";}
 function forAuthorsPage(){const steps=[["Submitted","You send your book details."],["Under Review","Our editors read and assess fit."],["Approved","We agree the feature and format."],["Scheduled","Your interview or launch is booked."],["Published","Your book airs and joins the library."]];
 return '<div class="hero"><div class="hero-in"><h1 style="font-size:clamp(34px,7vw,58px)">YOUR BOOK DESERVES <span>TO BE HEARD</span></h1>'+
 '<p class="lede">Author interviews, live readings, book launches, featured placement and a global audience of devoted readers.</p>'+
@@ -1009,6 +1410,20 @@ return '<div class="hero"><div class="hero-in"><h1 style="font-size:clamp(34px,7
 ["Episode library","Your interview stays discoverable as a podcast episode."]]
 .map(o=>'<div class="card"><h3>'+o[0]+"</h3><p>"+o[1]+"</p></div>").join("")+"</div>")+
 '<h2 class="font-d">How submission works</h2><div class="steps">'+steps.map((s,i)=>'<div class="step"><b>'+(i+1)+"</b><h3>"+s[0]+"</h3><p>"+s[1]+"</p></div>").join("")+"</div>"+
+section("A sample author journey","How a feature comes together, illustrated with a demo catalogue author. "+sampleTag(),
+'<div class="timeline">'+[["Week 1 · Submitted","A sample author sends book details, a description and a proposed interview topic using the form below."],
+["Week 2 · Under review","Editors read the opening chapters and assess fit for Author Spotlight, a launch event or a book-club feature."],
+["Week 3 · Approved","Format agreed: a full conversation, a live reading, and a magazine review are scheduled together."],
+["Broadcast week","The interview airs live with audience questions; the episode joins the library and the review appears in Editorial."],
+["Afterwards","Book clubs pick the title up, the author page gathers episodes and events, and new readers keep discovering the book."]]
+.map(t=>'<div class="tl-row"><div class="tl-when">'+t[0]+'</div><div><p>'+t[1]+"</p></div></div>").join("")+"</div>"+
+'<div class="grid g2"><div class="card"><p class="eyebrow">Sample author story</p><h3>“One conversation did the work of a hundred posters.”</h3><p>Sample testimonial, written to show how author stories will appear here — not a quote from a real author. In the full platform, featured authors share their experience in their own words.</p>'+sampleTag()+'</div>'+
+'<div class="card"><p class="eyebrow">Before you submit</p><h3>A strong submission checklist</h3><ul class="ticks"><li>A one-paragraph description that promises a conversation, not just a plot</li><li>Your proposed interview topic — the question only you can answer</li><li>A cover image and author biography, ready to share</li><li>Your availability across time zones for a live session</li></ul></div></div>')+
+section("Author questions","",faqHTML([
+["Does submitting guarantee a feature?","No — every book passes editorial review, as set out in our Terms. We look for the book only you could have written, and for conversations our listeners will gather around."],
+["What formats can a feature take?","Author Spotlight interviews, live readings, launch events, book-club features, magazine reviews and episode-library features — often combined into one campaign."],
+["Do I need a publisher?","No. Independent and traditionally published authors are both welcome; tell us about your book and its readers."],
+["What happens after I prepare my submission here?","This public page saves nothing: you copy, download or email your completed details to the Book Radio team, and the journey above begins from there."]]))+
 '<h2 class="font-d" id="submit">Submit your book</h2><p class="hint">Complete the full submission below. This public page does not submit or save anything — you will copy, download, or email the completed details to the Book Radio team yourself. In the full platform, submissions are tracked through every step above.</p>'+
 formHTML("book-submission",[
 {n:"authorName",l:"Author name",req:1},{n:"email",l:"Email address",type:"email",req:1},
@@ -1031,7 +1446,21 @@ function forPublishersPage(){return '<div class="hero"><div class="hero-in"><h1 
 ["Book-club partnerships","Reading groups with your current titles."],
 ["Analytics","Audience and engagement reporting in the full platform."]]
 .map(o=>'<div class="card"><h3>'+o[0]+"</h3><p>"+o[1]+"</p></div>").join("")+"</div>")+
-section("Example Partner Publishers","Demo profiles illustrating how partners appear.",'<div class="grid g3">'+PUBLISHERS.map(p=>'<div class="card"><h3>'+esc(p.title)+"</h3><p>"+esc(p.body)+"</p>"+demoTag()+"</div>").join("")+"</div>")+
+section("Example Partner Publishers","Demo profiles illustrating how partners appear — focus, sample list and services used.",
+'<div class="grid g3">'+PUBLISHERS.map(p=>'<div class="card"><p class="eyebrow">'+esc(p.focus)+'</p><h3>'+esc(p.title)+"</h3><p>"+esc(p.body)+"</p>"+
+'<p class="meta"><strong>Sample list:</strong> '+p.sampleList.map(esc).join(" · ")+'</p><ul class="ticks">'+p.services.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>"+sampleTag()+"</div>").join("")+"</div>")+
+section("A sample campaign","How a launch gathers an audience across the station. "+sampleTag(),
+'<div class="timeline">'+[["Announcement","The title joins the Editor’s Shelf and the magazine’s reading list, with a review in Editorial."],
+["Launch night","A live reading and conversation with audience questions — in the room and everywhere else."],
+["The episode","The recording joins the library, discoverable by every future reader who searches the title."],
+["Book clubs","Reading groups take the book up with published discussion prompts and a live author Q&A."],
+["The long tail","Past-events recap, author page and catalogue keep gathering readers long after launch week."]]
+.map(t=>'<div class="tl-row"><div class="tl-when">'+t[0]+'</div><div><p>'+t[1]+"</p></div></div>").join("")+"</div>")+
+section("Publisher questions","",faqHTML([
+["What can a partnership include?","Promotional campaigns, featured placements, launch events, Publisher’s Corner conversations, book-club partnerships and — in the full platform — audience analytics."],
+["Which books suit Book Radio?","Books that start conversations: literary fiction, memoir, poetry, children’s stories, translated voices and genre titles with devoted readers."],
+["How are campaigns measured?","In the full platform, publisher dashboards report audience and engagement. On this public page, example profiles are clearly labelled samples."],
+["How do we start?","Prepare the enquiry below and email it to the team with your list and goals; we will reply with formats and timing."]]))+
 '<h2 class="font-d" id="partner">Partner with us</h2><p class="hint">This public page does not submit or save anything — prepare your enquiry, then copy, download, or email it to us.</p>'+
 formHTML("publisher-partnership",[{n:"name",l:"Your name",req:1},{n:"email",l:"Work email",type:"email",req:1},
 {n:"publisher",l:"Publisher / imprint",req:1},{n:"website",l:"Website",type:"url"},
@@ -1101,24 +1530,80 @@ return '<div class="card plan-card'+(on?" plan-on":"")+'" data-plan-card="'+p[0]
 :'<a class="btn btn-ghost btn-sm" href="#/live">Listen free</a>')+"</div>";}).join("")+"</div>"+
 payBadgesHTML()+checkoutPanelHTML()+
 '<p class="hint" style="margin-top:16px">Accounts and plan management run in the full platform. Until secure checkout is connected, membership payment starts with the request above — Book Radio emails you the secure payment details or link for the method you choose, and this page collects no card, wallet or bank details.</p>'+
+section("What happens next","From choosing a plan to listening as a member.",
+'<div class="steps">'+[["Choose","Pick a plan and how you would like to pay — international or Nigerian methods."],
+["Request","Prepare your details above and copy, download or email them to Book Radio."],
+["Pay securely","We email the secure payment details or link; you approve payment with the provider, never on this site."],
+["Welcome","Your membership is confirmed and the full platform opens up — library, exclusives and events."]]
+.map((st,i)=>'<div class="step"><b>'+(i+1)+'</b><h3>'+st[0]+'</h3><p>'+st[1]+"</p></div>").join("")+"</div>")+
+section("Member stories","Sample stories showing how members will appear here — not quotes from real members. "+sampleTag(),
+'<div class="grid g3">'+[["Sample member · devoted reader","“I came for one interview and stayed for the book club. Thursday evenings are spoken for now.”"],
+["Sample member · author","“My launch night reached readers on four continents. The episode still brings me new readers.”"],
+["Sample member · publisher","“One campaign — interview, review, book club — did what a season of posters could not.”"]]
+.map(m=>'<div class="card"><p class="eyebrow">'+m[0]+'</p><p class="font-s" style="font-style:italic;color:var(--text);font-size:20px;line-height:1.55">'+m[1]+'</p>'+sampleTag()+"</div>").join("")+"</div>")+
+section("Membership questions","",faqHTML([
+["Is listening really free?","Yes. Live radio, selected episodes, the author directory and book discovery are free for everyone. Paid plans unlock more in the full platform."],
+["How much are the paid plans?","Pricing is announced at launch and set by the Book Radio team — it is never invented on this page. Choose a plan and payment method now, and we will email the secure payment details."],
+["Which payment methods can I use?","Internationally: PayPal, Skrill, Sentz and Wise. From Nigeria: card (Visa, Mastercard, Verve), bank transfer, USSD and mobile money via Paystack."],
+["Is it safe to pay?","Payment always happens with the provider on their secure page or app. This site never asks for card numbers, CVV, PINs or wallet passwords — and neither should any email claiming to be us."],
+["I am an author or publisher — which plan fits?","Author plans add profiles, promotion and interview opportunities; Publisher plans add campaigns, placements and analytics. See For Authors and For Publishers for detail."]]))+
 '<div class="actions"><a class="btn btn-gold" href="#/for-authors">Authors: submit your book</a><a class="btn btn-ghost" href="#/for-publishers">Publishers: partner with us</a></div></div>';}
 function dashboardsPage(role){const roles={
-listener:["Listener Dashboard","Your listening home",["Followed authors and shows","Saved books and episodes","Event registrations and reminders","Notifications when favourites go live","Listening history and recommendations"]],
-author:["Author Dashboard","For writers on Book Radio",["Author profile and book pages","Submission tracking: Submitted → Published","Interview and launch scheduling","Audience insights for your features"]],
-host:["Host Dashboard","For Book Radio presenters",["Your shows and upcoming programs","Guest and book briefings","Episode publishing and transcripts","Live chat moderation tools"]],
-publisher:["Publisher Dashboard","For publishing partners",["Publisher profile and catalogue","Campaigns and placements","Launch event management","Analytics and reporting"]],
-admin:["Admin Dashboard","Running the station",["Content, broadcast and stream health","Users and roles","Commerce and membership","Rights and takedown","Settings, analytics and audit log"]]};
+listener:["Listener Dashboard","Your listening home",["Followed authors and shows","Saved books and episodes","Event registrations and reminders","Notifications when favourites go live","Listening history and recommendations"],
+[["Up next for you","Author Spotlight with Amara Okafor — reminder set (sample)"],["Your book club","Houses We Carry Readers meets Thursday; prompts are published (sample)"],["Because you listened","The Water Keeps Its Secrets review and Nordic Noir Nights (sample)"]]],
+author:["Author Dashboard","For writers on Book Radio",["Author profile and book pages","Submission tracking: Submitted → Published","Interview and launch scheduling","Audience insights for your features"],
+[["Submission status","Under Review — editors are reading your opening chapters (sample)"],["Your next feature","Author Spotlight recording, with a reading and live Q&A (sample)"],["Reader notes","Book-club questions gathered for your session (sample)"]]],
+host:["Host Dashboard","For Book Radio presenters",["Your shows and upcoming programs","Guest and book briefings","Episode publishing and transcripts","Live chat moderation tools"],
+[["Next programme","Guest briefing, featured book and running order ready (sample)"],["Episode queue","Two recordings awaiting transcript review (sample)"],["Audience questions","Curated questions from listeners for the live hour (sample)"]]],
+publisher:["Publisher Dashboard","For publishing partners",["Publisher profile and catalogue","Campaigns and placements","Launch event management","Analytics and reporting"],
+[["Campaign overview","Launch night, review and book-club feature in one view (sample)"],["Catalogue","Titles, placements and Editor’s Shelf features (sample)"],["Reporting","Audience and engagement summaries for your list (sample)"]]],
+admin:["Admin Dashboard","Running the station",["Content, broadcast and stream health","Users and roles","Commerce and membership","Rights and takedown","Settings, analytics and audit log"],
+[["Station health","Stream, schedule and episode library at a glance (sample)"],["Editorial queue","Magazine features and editorial articles in preparation (sample)"],["Membership","Plans, payment methods and member requests (sample)"]]]};
 if(role&&roles[role]){const r=roles[role];return detailHead("Full platform preview",r[0],r[1]+" — a preview of what this dashboard does in the full Book Radio platform. There is no sign-in on this public page.")+
+sampleBanner("Sample dashboard widgets below show the shape of the experience; no real account data is shown.")+
+section("Sample widgets","What greets you when you sign in, illustrated with sample content.",
+'<div class="grid g3">'+r[3].map(w=>'<div class="card"><p class="eyebrow">Sample widget</p><h3>'+w[0]+'</h3><p>'+w[1]+'</p>'+sampleTag()+"</div>").join("")+"</div>")+
 '<div class="grid g2">'+r[2].map(f=>'<div class="card"><h3>'+f+"</h3><p>Available with an account in the full platform.</p></div>").join("")+"</div>"+
 '<p style="margin-top:18px"><a href="#/dashboards">← All dashboard previews</a></p></div>';}
-return detailHead("Full platform preview","Dashboards","Book Radio's full platform gives every member a dashboard. These previews explain each one — no accounts or sign-in on this public page.")+
-'<div class="grid g3">'+Object.keys(roles).map(k=>'<a class="card" href="#/dashboard/'+k+'"><h3>'+roles[k][0]+'</h3><p>'+roles[k][1]+"</p><p class=\"meta\">"+roles[k][2].length+" capabilities →</p></a>").join("")+"</div></div>";}
+return detailHead("Full platform preview","Dashboards","Book Radio's full platform gives every member a dashboard. These previews explain each one — with sample widgets, and no accounts or sign-in on this public page.")+
+'<div class="grid g3">'+Object.keys(roles).map(k=>'<a class="card" href="#/dashboard/'+k+'"><h3>'+roles[k][0]+'</h3><p>'+roles[k][1]+"</p><p class=\"meta\">"+roles[k][2].length+" capabilities · sample widgets →</p></a>").join("")+"</div></div>";}
 function aboutPage(){return detailHead("About","About Book Radio","Where Authors, Stories & Readers Connect.")+
 '<div class="prose"><p><strong>Book Radio</strong> is a literary live radio and video platform: author interviews, readings, book launches, poetry, publishing conversations, events and book clubs — broadcasting to readers everywhere.</p>'+
-"<p>We believe a book comes alive when you hear its author speak. Book Radio connects writers with the readers who will love their work, and gives publishers a stage built for stories.</p>"+
-"<h2>What you can do here</h2><ul><li>Listen live and watch live sessions</li><li>Discover authors, books, shows and episodes</li><li>Join events and book clubs</li><li>Submit your book as an author</li><li>Partner with us as a publisher</li></ul>"+
-"<h2>Our hosts</h2></div>"+'<div class="grid g3">'+HOSTS.map(hostCard).join("")+"</div></div>";}
+"<p>We believe a book comes alive when you hear its author speak. Book Radio connects writers with the readers who will love their work, and gives publishers a stage built for stories.</p></div>"+
+'<div class="stat-row"><div><b>'+SHOWS.length+'</b><span>Programmes</span></div><div><b>'+BOOKS.length+'</b><span>Catalogue titles (demo)</span></div><div><b>'+CLUBS.length+'</b><span>Book clubs (sample)</span></div><div><b>'+MAGAZINE.length+'</b><span>Magazine issues (sample)</span></div><div><b>'+EDITORIAL.length+'</b><span>Editorial articles (sample)</span></div></div>'+
+section("What we value","The convictions behind the schedule.",
+'<div class="grid g3">'+[["The long conversation","An author given an hour, not a soundbite — slowness is the whole point."],
+["Readers as a community","Book clubs, live questions and shared shelves: gathering, not just listening."],
+["Every language, every shelf","Translated voices, poetry, children’s stories and genre fiction side by side."],
+["Honest labelling","Sample and demo content is marked as such; real interviews are credited to their makers."],
+["Books that travel","From a desk in one country to a reader in another, with the journey made visible."],
+["A stage for new voices","Open mics, debut features and first chapters — the front door stays open."]]
+.map(v=>'<div class="card"><h3>'+v[0]+'</h3><p>'+v[1]+"</p></div>").join("")+"</div>")+
+section("The journey we are building","An illustrative roadmap — sample milestones showing where Book Radio is heading, not a claimed history. "+sampleTag(),
+'<div class="timeline">'+[["The idea","A literary station where authors, stories and readers connect — live, and in print."],
+["The public site","Programmes, catalogue, magazine, editorial and book clubs gathered in one shareable home."],
+["First broadcasts","Book Radio’s own live radio and video join the curated interviews and recordings."],
+["The first real issue","The magazine moves from sample editions to a published issue, with reader letters."],
+["A global reading community","Clubs, launches and conversations across continents, all year round."]]
+.map(t=>'<div class="tl-row"><div class="tl-when">'+t[0]+'</div><div><p>'+t[1]+"</p></div></div>").join("")+"</div>")+
+'<h2 class="font-d">Our hosts</h2><div class="grid g3">'+HOSTS.map(hostCard).join("")+"</div>"+
+'<div class="band"><h2>Meet the team behind the microphone</h2><p>Presenters, producers, editors and community leads — the people bringing authors, stories and readers together.</p><a class="btn btn-gold" href="#/team">Our team</a> <a class="btn btn-cream" href="#/contact">Get in touch</a></div></div>';}
 function contactPage(){return detailHead("Say hello","Contact","Questions, submissions, partnerships and press. This public page does not submit or save anything — prepare your message, then copy, download, or email it.")+
+section("Who to reach","Choose a topic in the form and your message is prepared for the right desk.",
+'<div class="grid g3">'+[["Editorial desk","Reviews, essays, reading-list pitches and magazine letters.","#/editorial"],
+["Authors & submissions","Book submissions, interview proposals and launch ideas.","#/for-authors"],
+["Publishers & partnerships","Campaigns, placements and Publisher’s Corner features.","#/for-publishers"],
+["Events & book clubs","Launch nights, readings, workshops and starting a club.","#/events"],
+["Membership & payments","Plans, payment methods and secure payment details.","#/membership"],
+["Press & general","Interviews with the team, partnerships and everything else.","#/about"]]
+.map(d=>'<a class="card" href="'+d[2]+'"><h3>'+d[0]+'</h3><p>'+d[1]+"</p></a>").join("")+"</div>")+
+section("Before you write","Quick answers to the questions we hear most.",
+faqHTML([["How do I submit my book?","Use the For Authors page: prepare your submission there, then copy, download or email the completed details to the team. Every book passes editorial review."],
+["How do I join a book club?","Browse Book Clubs, open a club page for its schedule and prompts, and join for your visit here; permanent membership runs in the full platform."],
+["How do I pay for membership?","Choose a plan on Membership and pick PayPal, Skrill, Sentz or Wise internationally, or card, transfer, USSD and mobile money from Nigeria. We email secure payment details — never send card numbers or wallet passwords."],
+["Can I pitch a review or essay?","Yes — choose a general or press topic below and outline your idea. Sample editorial on the site shows the desk’s style."],
+["Where are the real interviews?","Watch: Author Interviews curates real conversations from YouTube, each credited to its channel; Listen on Spotify gathers real recordings. Book Radio’s own broadcasts are coming soon."]]))+
+'<h2 class="font-d">Prepare your message</h2>'+
 formHTML("contact",[{n:"name",l:"Your name",req:1},{n:"email",l:"Email address",type:"email",req:1},
 {n:"topic",l:"Topic",type:"select",opts:["General question","Book submission","Publisher partnership","Events","Press","Technical help"]},
 {n:"message",l:"Your message",type:"textarea",req:1}],"Prepare my message")+"</div>";}
@@ -1127,11 +1612,15 @@ return detailHead("Legal",privacy?"Privacy Policy":"Terms of Use","Plain-languag
 '<div class="prose">'+(privacy?
 "<h2>What this public page collects</h2><p><strong>Nothing.</strong> This public shareable page has no accounts, no sign-in, and does not save anything you type. Favourites, follows, saves and reminders work only in your current visit and disappear when you leave. Forms prepare text for you to copy, download, or email yourself — nothing is submitted from this page.</p>"+
 "<h2>Cookies</h2><p>The cookie banner on this page is informational. Dismissing it is remembered only for your visit.</p>"+
-"<h2>The full platform</h2><p>Accounts in the full Book Radio platform come with a complete privacy policy covering account data, listening activity, submissions, payments via our payment providers, and your rights to access, correct and delete your data.</p>":
+"<h2>The full platform</h2><p>Accounts in the full Book Radio platform come with a complete privacy policy covering account data, listening activity, submissions, payments via our payment providers, and your rights to access, correct and delete your data.</p>"+
+"<h2>Your choices</h2><p>When accounts arrive, you will be able to see what we hold, correct it, export your library and follows, and delete your account. Payment details are handled by the payment provider you choose — PayPal, Skrill, Sentz, Wise or Paystack — and never stored on this site.</p>"+
+"<h2>Sample and demo content</h2><p>Articles, issues, clubs and catalogue entries marked Sample or Demo are illustrative content. They do not describe real people’s private information, and sample member names in discussions are invented for demonstration.</p>":
 "<h2>Using Book Radio</h2><p>Book Radio is a literary broadcasting platform. Content marked <strong>Demo</strong> is fictional example material illustrating the platform — it does not describe real authors, books, publishers or events.</p>"+
 "<h2>Submissions</h2><p>Authors submitting books confirm they hold the rights to the material they share. Submission does not guarantee broadcast; every book passes editorial review.</p>"+
 "<h2>Community</h2><p>Live chat, comments and book clubs are moderated. Be kind, stay on topic, and respect other readers.</p>"+
-"<h2>The full platform</h2><p>Membership, payments, and account terms are set out in full in the Book Radio platform at launch.</p>")+"</div></div>";}
+"<h2>The full platform</h2><p>Membership, payments, and account terms are set out in full in the Book Radio platform at launch.</p>"+
+"<h2>Events and book clubs</h2><p>Live sessions are moderated. Discussion prompts, spoiler rules and host guidance keep gatherings welcoming; hosts may remove contributions that break these terms.</p>"+
+"<h2>Curated third-party content</h2><p>Interviews and recordings curated from YouTube and Spotify belong to their makers and are credited on every player. Book Radio does not claim them as its own productions.</p>")+"</div></div>";}
 function docsPage(){const rows=[
 ["Live streaming","HLS and Icecast audio, RTMP/SRT ingest for video, CDN delivery, backup stream with automatic failover, stream-health monitoring in Admin."],
 ["API","Versioned REST API under /api/v1 — groups for auth, catalog (authors, books, shows, episodes), schedule, events, clubs, submissions, commerce, notifications and admin."],
@@ -1139,18 +1628,31 @@ function docsPage(){const rows=[
 ["Security","Hashed credentials and role-based access (Visitor → Super Administrator) in the full platform; this public page collects no credentials and saves no visitor data."],
 ["SEO","Descriptive titles and meta, Open Graph tags, semantic headings, clean shareable routes for every author, book, show, episode and event."],
 ["Accessibility","Keyboard navigation, visible focus, ARIA labels, sufficient contrast, alt text, reduced-motion support, 40px+ tap targets."],
-["Deployment","Static public site for sharing; full platform on managed hosting with database, object storage for media, CDN, and provider integrations (streaming, payments, email) connected with the owner's own accounts."]];
+["Deployment","Static public site for sharing; full platform on managed hosting with database, object storage for media, CDN, and provider integrations (streaming, payments, email) connected with the owner's own accounts."],
+["Editorial content","Magazine issues with departments and readable articles, an editorial desk (letters, reviews, essays, reading lists), a literary-news room, and book-club discussions — sample content is labelled until real editions publish."],
+["Payments","Membership checkout offers PayPal, Skrill, Sentz and Wise internationally, plus card, transfer, USSD and mobile money from Nigeria via Paystack. Card and wallet credentials are never collected on the site."]];
 return detailHead("Documentation","Architecture &amp; Documentation","How Book Radio is built, from the platform specification.")+
 '<table><thead><tr><th style="width:220px">Area</th><th>Approach</th></tr></thead><tbody>'+
 rows.map(r=>"<tr><td><strong>"+r[0]+"</strong></td><td>"+r[1]+"</td></tr>").join("")+"</tbody></table>"+
 '<p class="hint" style="margin-top:16px">Provider credentials (streaming, video, payments, email) belong to the Book Radio owner and are connected in the full platform Admin — never embedded in this public page.</p></div>';}
-function discoverPage(){return detailHead("Explore","Discover","Shows, authors, books, episodes, events, clubs and literary news — all in one place.")+
-'<div class="grid g3">'+[["#/shows","Shows","12 programs"],["#/authors","Authors","Meet the writers"],["#/books","Books","The catalogue"],["#/episodes","Episodes","Listen again"],["#/events","Events","Gather live"],["#/clubs","Book Clubs","Read together"],["#/news","Literary News","From the newsroom"],["#/schedule","Schedule","What is on"],["#/past-events","Past Events","The event archive"],["#/team","Our Team","Behind the microphone"],["#/interviews","Interviews","In conversation"],["#/magazine","Magazine","The current issue"],["#/editorial","Editorial","From the editors"],["#/search","Search","Find anything"]]
+function discoverPage(){return detailHead("Explore","Discover","Shows, authors, books, episodes, events, clubs, magazine, editorial and literary news — all in one place.")+
+section("Start with a collection","Sample reading and listening paths, curated by the editors. "+sampleTag(),
+'<div class="grid g3">'+[["New here? Start with the cover story","Amara Okafor on the long road home, then the review and the book club.","#/issue/1/0"],
+["For mystery readers","A patient Nordic noir, its review, and the club reading it under a no-spoilers rule.","#/editorial/4"],
+["For families","A talking baobab, a night train, and story hour every Saturday.","#/clubs"],
+["For writers","First chapters, the editors’ panel, and what publishers actually look for.","#/for-authors"],
+["For poetry at dusk","Desert psalms, forty new voices, and a poem-a-day reading list.","#/editorial/10"],
+["For the long journey","Five books that travel well together, from the Editor’s Shelf.","#/editorial/9"]]
+.map(c=>'<a class="card" href="'+c[2]+'"><h3>'+c[0]+'</h3><p>'+c[1]+'</p>'+sampleTag()+"</a>").join("")+"</div>")+
+'<div class="grid g3">'+[["#/shows","Shows","12 programmes"],["#/authors","Authors","Meet the writers"],["#/books","Books","The catalogue"],["#/episodes","Episodes","Listen again"],["#/events","Events","Gather live"],["#/clubs","Book Clubs","Read together"],["#/news","Literary News","From the newsroom"],["#/schedule","Schedule","What is on"],["#/past-events","Past Events","The event archive"],["#/team","Our Team","Behind the microphone"],["#/interviews","Interviews","In conversation"],["#/magazine","Magazine","Sample issues to read"],["#/editorial","Editorial","Reviews, essays & lists"],["#/search","Search","Find anything"]]
 .map(x=>'<a class="card" href="'+x[0]+'"><h3>'+x[1]+"</h3><p>"+x[2]+"</p></a>").join("")+"</div></div>";}
 function libraryPage(){const items=[...state.saved,...state.follows,...state.favs];
 return detailHead("Your visit","Library","Saved books, episodes, follows and favourites from this visit. This public page saves nothing between visits — your permanent library lives in the full platform.")+
 (items.length?'<div class="grid g2">'+items.map(k=>'<div class="card"><h3>'+esc(k.replace(/^(save|follow|fav):/,"").replace(/:/g," · "))+'</h3><p class="meta">Kept for this visit only</p></div>').join("")+"</div>":
-'<div class="empty"><h3>Nothing saved yet this visit</h3><p>Save a book, follow an author, or favourite the live broadcast and it will appear here.</p><p><a class="btn btn-gold btn-sm" href="#/books">Browse books</a></p></div>')+"</div>";}
+'<div class="empty"><h3>Nothing saved yet this visit</h3><p>Save a book, follow an author, or favourite the live broadcast and it will appear here. Start with the editors’ picks below.</p><p><a class="btn btn-gold btn-sm" href="#/books">Browse books</a></p></div>')+
+section("Editors’ picks to start your library","Featured titles and episodes worth saving first.",
+'<div class="grid g3">'+BOOKS.filter(b=>b.featured).slice(0,3).map(bookCard).join("")+"</div>"+
+'<h3 class="font-d" style="margin-top:36px">Episodes to save for later</h3><div class="grid" style="gap:12px">'+EPISODES.slice(0,3).map(epRow).join("")+"</div>")+"</div>";}
 function profilePage(){return dashboardsPage("listener");}
 function notFound(what){return detailHead("Not found","We could not find that "+(what||"page"),"It may have moved, or the link may be incomplete.")+
 '<div class="actions"><a class="btn btn-gold" href="#/home">Go home</a><a class="btn btn-ghost" href="#/search">Search Book Radio</a></div></div>';}
@@ -1199,7 +1701,7 @@ d.innerHTML='<h3 class="font-d" style="margin:0 0 6px">A note on cookies</h3><p 
 o.appendChild(d);d.querySelector("[data-cookie]").onclick=()=>{state.cookie=false;d.remove();};}
 let filters={};
 function route(){const hash=location.hash.replace(/^#\/?/,"")||"home";
-const [view,arg]=hash.split("/");const id=parseInt(arg,10);
+const [view,arg,arg2]=hash.split("/");const id=parseInt(arg,10);
 let html,title="Book Radio — Where Authors, Stories & Readers Connect";
 const T=t=>{title=t+" · Book Radio";};
 switch(view){
@@ -1210,7 +1712,7 @@ case "team":html=teamPage();T("Our Team");break;
 case "interviews":html=interviewsPage(filters.interviewcat);T("Interviews");break;
 case "interview":html=interviewDetail(id);T("Interview");break;
 case "magazine":html=magazinePage();T("Magazine");break;
-case "issue":html=issuePage(id);T("Magazine Issue");break;
+case "issue":html=arg2!==undefined?issueFeaturePage(id,parseInt(arg2,10)):issuePage(id);T("Magazine");break;
 case "editorial":html=arg?editorialDetail(id):editorialPage(filters.editorialcat);T("Editorial");break;
 case "live":html=livePage();T("Live Radio");break;
 case "video":html=videoPage(id);T("Watch: Author Interviews");break;
@@ -1296,6 +1798,7 @@ chipBind("bookgenre",v=>filters.books={...(filters.books||{}),genre:v});
 chipBind("epcat",v=>filters.epcat=v);chipBind("eventtype",v=>filters.eventtype=v);
 chipBind("pasteventtype",v=>filters.pasteventtype=v);chipBind("interviewcat",v=>filters.interviewcat=v);
 chipBind("editorialcat",v=>filters.editorialcat=v);
+root.querySelectorAll("[data-searchq]").forEach(b=>b.onclick=()=>{filters.q=b.dataset.searchq;route();const n=$("#searchInput");if(n)n.focus();});
 root.querySelectorAll("[data-afilter]").forEach(s=>s.onchange=()=>{filters.authors={...(filters.authors||{}),[s.dataset.afilter]:s.value};routeKeepScroll();});}
 $("#searchBtn").onclick=()=>{setMenu(false);location.hash="#/search";setTimeout(()=>$("#searchInput")?.focus(),60);};
 $("#menuBtn").onclick=()=>setMenu(!menuOpen);
