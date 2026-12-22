@@ -147,6 +147,26 @@ th{background:var(--surface2)}
 .watch-thumb .play-chip{position:absolute;left:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#0b1226;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .watch-card .wc-body{padding:16px 18px 18px}
 .watch-card h3{margin-top:0}
+/* listen: curated Spotify recordings */
+.sp-grid{display:grid;gap:16px}
+@media(min-width:720px){.sp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sp-card{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sp-card h3{margin:2px 0 0}
+.sp-card p{margin:0}
+.sp-badge{display:inline-flex;align-items:center;gap:7px;background:#1db954;color:#0b1226;font-weight:800;font-size:11px;letter-spacing:.12em;padding:4px 11px;border-radius:999px;text-transform:uppercase}
+.sp-dot{width:8px;height:8px;border-radius:50%;background:#1db954;flex:none;display:inline-block}
+.sp-badge .sp-dot{background:#0b1226}
+.sp-source{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);font-weight:600}
+.sp-frame{margin-top:auto;padding-top:10px}
+.sp-frame iframe{display:block;width:100%;height:352px;border:0;border-radius:12px;background:#121212}
+.sp-featured{background:var(--navy);color:var(--cream);border-color:rgba(201,162,39,.55);margin-bottom:16px}
+.sp-featured h3{color:#fff;font-size:clamp(22px,3.6vw,30px)}
+.sp-featured p{color:#cfd6e8}
+.sp-featured .sp-source{color:#b9c2da}
+.sp-featured .sp-frame iframe{height:232px}
+.sp-open{align-self:flex-start;margin-top:12px}
+.sp-featured .sp-open{border-color:rgba(247,241,227,.6);color:var(--cream)}
+.sp-note{margin-top:14px}
 /* player + mobile nav */
 .player{position:fixed;left:0;right:0;bottom:calc(60px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:45;background:var(--navy);color:var(--cream);border-top:2px solid var(--gold);padding:9px 14px calc(9px)}
 @media(min-width:900px){.player{bottom:0;padding-bottom:calc(9px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
@@ -403,6 +423,16 @@ const WATCH_VIDEOS=[
 const ytEmbed=(v,autoplay)=>"https://www.youtube-nocookie.com/embed/"+v.yt+"?rel=0"+(autoplay?"&autoplay=1":"");
 const ytWatch=v=>"https://www.youtube.com/watch?v="+v.yt;
 let watchSel=0;
+/* Real recordings curated from Spotify — not live, not Book Radio productions; each credited to its show.
+   Verified via Spotify oEmbed before embedding. Show embeds list the latest episodes, so they stay fresh. */
+const SPOTIFY_ITEMS=[
+{type:"episode",id:"7wyYtOyftr3PpIi50UWxqB",title:"World Book Club: Ocean Vuong — On Earth We\u2019re Briefly Gorgeous",source:"BBC World Service · Artists at Work / World Book Club",duration:"1h 16m",note:"A World Book Club conversation with Ocean Vuong about On Earth We\u2019re Briefly Gorgeous, with questions from readers around the world."},
+{type:"episode",id:"2QCGJRvVelixJzKvSAZSWM",title:"Deborah Levy — Hot Milk",source:"BBC World Book Club · Artists at Work",duration:"50 min",note:"Deborah Levy discusses Hot Milk with the World Book Club audience."},
+{type:"show",id:"0346DM95c2maZDBwzorfIY",title:"CUNY TV\u2019s Book IT",source:"CUNY TV · hosted by Carol Anne Riddell",note:"Author interviews from CUNY TV. The player lists the latest episodes — pick one and press play."},
+{type:"show",id:"5XbZ4XyB8Y1bj7uWvCtzFT",title:"Story Impact Podcast — Compelling Author Interviews",source:"Hosted by Lisa Towles",note:"Compelling interviews with authors about their books and the stories behind them. Latest episodes in the player."},
+{type:"show",id:"6wKCHOFFzV5YTJNLzYDQVt",title:"The Inspiration Atelier",source:"The KREST House · South Africa",note:"Author interviews from South Africa\u2019s KREST House, on writing and creative life. Latest episodes in the player."}];
+const spotifyEmbed=s=>"https://open.spotify.com/embed/"+s.type+"/"+s.id+"?utm_source=generator";
+const spotifyOpen=s=>"https://open.spotify.com/"+s.type+"/"+s.id;
 const MAGAZINE=[
 ["The Storytelling Issue","Current issue",0,"#7f1d2d",["Amara Okafor: the long road home","Inside the global book club","Poetry at dusk: forty new voices","The editors' panel, in full"]],
 ["The Translation Issue","Archive",1,"#0f4c5c",["Voices across languages","Lucia Fernández on translating Tomas Herrera","How a book travels","Prize lists to watch"]],
@@ -465,6 +495,7 @@ const interviewCard=v=>'<a class="card" href="#/interview/'+v.id+'"><p class="me
 '<p class="font-s" style="font-style:italic;color:var(--text)">\u201C'+esc(v.quote)+'\u201D</p><p class="meta">Hosted by '+esc(v.host)+"</p>"+demoTag()+"</a>";
 const watchCard=(v,i)=>'<a class="card watch-card" href="#/video/'+i+'" aria-label="Watch interview: '+esc(v.author)+" \u2014 "+esc(v.title)+'"><div class="watch-thumb"><img src="'+v.thumb+'" alt="" loading="lazy" decoding="async"><span class="play-chip" aria-hidden="true">\u25b6</span></div><div class="wc-body"><h3>'+esc(v.author)+"</h3><p>"+esc(v.title)+'</p><p class="meta">'+esc(v.topic)+"<br>Video \u00b7 "+esc(v.source)+" on YouTube</p></div></a>";
 const watchRailItem=(v,i)=>'<button type="button" class="watch-item'+(i===watchSel?" on":"")+'" data-watch="'+i+'"'+(i===watchSel?' aria-current="true"':"")+'><img src="'+v.thumb+'" alt="" loading="lazy" decoding="async"><span class="wi-t">'+(i===watchSel?'<span class="now">Now showing</span>':"")+"<b>"+esc(v.author)+"</b><span>"+esc(v.topic)+"</span><span>"+esc(v.source)+" \u00b7 YouTube</span></span></button>";
+const spotifyCard=(s,i,featured)=>'<article class="card sp-card'+(featured?" sp-featured":"")+'"><div><span class="sp-badge"><span class="sp-dot" aria-hidden="true"></span>'+(featured?"Featured recording · Spotify":"Spotify")+'</span></div><h3>'+esc(s.title)+'</h3><p class="sp-source"><span class="sp-dot" aria-hidden="true"></span><span>'+esc(s.source)+(s.duration?" · "+esc(s.duration):"")+"</span></p><p>"+esc(s.note)+'</p><div class="sp-frame"><iframe data-spotify="'+i+'" src="'+spotifyEmbed(s)+'" title="Spotify player: '+esc(s.title)+'" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="btn btn-ghost btn-sm sp-open" href="'+spotifyOpen(s)+'" target="_blank" rel="noopener">Open in Spotify ↗</a></article>';
 const editorialCard=a=>'<a class="card" href="#/editorial/'+a.id+'"><p class="meta">'+esc(a.category)+" · "+fmtDate(new Date(Date.now()-a.daysAgo*86400000))+" · "+a.readMin+' min read</p><h3>'+esc(a.title)+"</h3><p>"+esc(a.body)+'</p><p class="meta">by '+esc(a.author)+"</p>"+demoTag()+"</a>";
 const magCover=(m,small)=>'<div class="mag-cover '+(small?"small":"")+'" style="background:'+m.color+'" role="img" aria-label="Magazine cover: '+esc(m.title)+'"><span class="mast">BOOK RADIO</span><span class="meta" style="color:#e9dfc2;margin-top:6px">MAGAZINE · '+esc(m.date.toLocaleDateString(undefined,{month:"long",year:"numeric"})).toUpperCase()+'</span><h3>'+esc(m.title)+"</h3><ul>"+m.stories.slice(0,small?2:4).map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul></div>";
 const eventCard=e=>{const d=new Date(Date.now()+e.daysAhead*86400000);return '<a class="card" href="#/event/'+e.id+'"><p class="meta">'+esc(e.type)+" · "+fmtDate(d)+"</p><h3>"+esc(e.title)+'</h3><p>with '+esc(e.guest)+", hosted by "+esc(e.host)+'</p><p class="meta">Starts '+countdown(d.getTime())+"</p>"+demoTag()+"</a>";};
@@ -525,12 +556,16 @@ section("Latest Interviews","Conversations with the authors and publishers shapi
 '<div class="band" style="margin:20px 0"><h2>CONNECT YOUR BOOKS WITH A GLOBAL LITERARY AUDIENCE</h2><p>Campaigns, placements, launch events and publisher features that put your list in front of devoted readers.</p><a class="btn btn-gold" href="#/for-publishers">PARTNER WITH US</a></div></div>'+
 section("Membership","Free listening for everyone, with Premium, Author and Publisher plans in the full platform. Pricing is announced at launch.",'<div class="grid g4">'+PLANS.map(p=>'<div class="card"><h3>'+p[0]+'</h3><p class="meta">'+p[1]+'</p><p class="plan-price">Announced at launch</p><ul class="ticks">'+p[2].map(f=>"<li>"+f+"</li>").join("")+'</ul><a class="btn btn-ghost btn-sm" href="#/membership">Learn more</a></div>').join("")+"</div>")+
 newsletterBlock()+"</div>";}
+function spotifyLounge(){return section("Listen on Spotify","Real author conversations and book programmes, curated from Spotify. These are recordings from the shows credited on each player — not live broadcasts, and not Book Radio productions. Book Radio\u2019s own live broadcast is coming soon.",
+spotifyCard(SPOTIFY_ITEMS[0],0,true)+'<div class="sp-grid">'+SPOTIFY_ITEMS.slice(1).map((s,i)=>spotifyCard(s,i+1)).join("")+"</div>"+
+'<p class="hint sp-note">Press play to listen right here. Spotify may ask you to log in for full playback — without an account, the players offer previews. The show players always list the latest episodes, so there is something new to hear.</p>');}
 function livePage(){return '<div class="hero"><div class="hero-in"><p>'+liveBadge("LIVE RADIO")+'</p><h1 style="font-size:clamp(36px,7vw,60px)">Live <span>Radio</span></h1>'+
-'<p class="lede">The Book Radio live broadcast — author conversations, readings and literary programs, around the clock in the full platform.</p>'+livePanelHTML()+"</div></div>"+
+'<p class="lede">The Book Radio live broadcast — author conversations, readings and literary programs, around the clock in the full platform. Until we are on air, press play on real recordings curated from Spotify below.</p>'+livePanelHTML()+"</div></div>"+
+spotifyLounge()+
 '<div class="wrap"><div class="kv"><div><b>Program</b>'+LIVE.program+"</div><div><b>Host</b>"+LIVE.host+"</div><div><b>Guest</b>"+LIVE.guest+"</div><div><b>Featured book</b>"+LIVE.book+"</div><div><b>Listeners</b>"+listeners().toLocaleString()+" (demo)</div><div><b>Station</b>Book Radio · Africa/Lagos</div></div>"+
 '<div class="actions"><button class="btn btn-gold" data-play>'+(state.playing?"❚❚ Pause":"▶ Play")+" demo broadcast</button>"+
 toggleBtn(state.favs,"fav:live","♥ Favourited (this visit)","♡ Favourite")+shareBlock(LIVE.program+" live on Book Radio")+"</div>"+
-'<div class="card"><h3>About this broadcast</h3><p>An example live program from the demo catalogue. In the full platform this page carries the real 24/7 stream (HLS/Icecast) with automatic failover, program artwork, and live chat. Nothing here pretends to be a real external stream.</p>'+
+'<div class="card"><h3>About this broadcast</h3><p>An example live program from the demo catalogue. In the full platform this page carries the real 24/7 stream (HLS/Icecast) with automatic failover, program artwork, and live chat. Nothing here pretends to be a real external stream — the real recordings on this page are the Spotify players above, credited to their shows.</p>'+
 '<label for="vol">Volume</label> <input id="vol" type="range" min="0" max="100" value="'+Math.round(state.volume*100)+'" data-volume> '+
 '<button class="btn btn-ghost btn-sm" data-mute aria-pressed="'+state.muted+'">'+(state.muted?"🔇 Unmute":"🔊 Mute")+"</button></div></div>"+
 section("Coming Up Next","",scheduleRows(4),"#/schedule","Full schedule");}
@@ -941,6 +976,10 @@ else if(!on&&now)now.remove();});
 if(state.playing){state.playing=false;renderPlayer();toast("Demo broadcast paused while you watch.");}
 try{history.replaceState(null,"","#/video/"+i);}catch(e){}
 const box=$("#watchFrame");if(box&&window.innerWidth<900)box.scrollIntoView({behavior:"smooth",block:"start"});}
+function pauseDemoForSpotify(){if(!state.playing)return;state.playing=false;renderPlayer();
+document.querySelectorAll("[data-play]").forEach(b=>{b.textContent=b.classList.contains("play-big")?"▶":"▶ Play demo broadcast";b.setAttribute("aria-label","Play live demo broadcast");});
+document.querySelectorAll("[data-wave]").forEach(w=>w.classList.remove("playing"));
+toast("Demo broadcast paused while you listen on Spotify.");}
 function routeKeepScroll(){const y=window.scrollY;route();window.scrollTo(0,y);}
 function bindCommon(root){if(!root)return;
 root.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>{setPlaying(!state.playing);
@@ -970,6 +1009,9 @@ $("#menuBtn").onclick=()=>setMenu(!menuOpen);
 $("#menuClose").onclick=()=>{setMenu(false);$("#menuBtn")?.focus();};
 $("#mobileMenu").addEventListener("click",e=>{if(e.target.id==="mobileMenu"){setMenu(false);$("#menuBtn")?.focus();}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menuOpen){setMenu(false);$("#menuBtn")?.focus();}});
+/* clicking into a Spotify player blurs this window; pause the demo so the two never clash */
+window.addEventListener("blur",()=>{setTimeout(()=>{const a=document.activeElement;
+if(a&&a.dataset&&a.dataset.spotify!==undefined)pauseDemoForSpotify();},0);});
 window.addEventListener("hashchange",()=>{setMenu(false);if(location.hash==="#submit"||location.hash==="#partner"){const el=$(location.hash);if(el){el.scrollIntoView({behavior:"smooth"});return;}}
 route();window.scrollTo(0,0);});
 /* brief skeleton, then content */
