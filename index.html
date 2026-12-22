@@ -267,6 +267,9 @@ ul.ticks li::before{content:"✓";position:absolute;left:2px;color:var(--terra);
 .pay-fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
 .pay-fieldset legend{font-family:var(--font-heading);font-weight:600;font-size:25px;padding:0;margin-bottom:14px}
 .pay-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,262px),1fr))}
+.pay-group{font-family:var(--font-heading);font-weight:600;font-size:22px;line-height:1.2;color:var(--text);margin:20px 0 10px}
+.pay-group:first-of-type{margin-top:2px}
+.pay-group span{font-family:var(--font-body,inherit);font-weight:400;font-size:14px;color:var(--dim)}
 .checkout label.pay-method{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);background:var(--bg);border-radius:14px;padding:16px 17px;cursor:pointer;font-weight:400;letter-spacing:0;margin:0;transition:border-color .2s,background .2s,box-shadow .2s}
 .checkout label.pay-method:hover{border-color:var(--terra)}
 .checkout label.pay-method.on{border-color:var(--terra);background:#E9EFE0;box-shadow:0 0 0 2px rgba(185,103,78,.35)}
@@ -461,21 +464,29 @@ const PLANS=[
 ["Author","For writers",["Author profile","Book promotion","Featured placement","Interview & book-launch opportunities"]],
 ["Publisher","For publishing houses",["Publisher profile","Promotional campaigns","Placements","Analytics"]]
 ];
-/* PAYMENT CONFIG — owner: when a payment provider (Paystack, Flutterwave or
-   Stripe) is connected, paste that plan's secure checkout / payment-page URL
-   below. A filled link shows a "Continue to secure checkout" button for the
-   plan; while a link is empty, the membership form below prepares a request
-   (copy / download / email) and Book Radio emails a secure payment link for
-   the method chosen. Card numbers, CVV, PINs and bank passwords are NEVER
-   collected on this site — payment always happens on the provider's page. */
-const PAYMENT_LINKS={Premium:"",Author:"",Publisher:""};
+/* PAYMENT CONFIG — owner: paste secure checkout / payment-page URLs below
+   when each provider account is connected. Premium / Author / Publisher are
+   the per-plan Paystack links used by the "Pay from Nigeria" methods;
+   paypal / skrill / sentz / wise are those providers' own payment links.
+   A filled link shows a "Continue to secure checkout" button when that plan
+   or method is chosen; while a link is empty, the membership form below
+   prepares a request (copy / download / email) and Book Radio emails the
+   secure payment details or link for the method chosen. Card numbers, CVV,
+   PINs and wallet or bank passwords are NEVER collected on this site —
+   payment always happens with the provider. */
+const PAYMENT_LINKS={Premium:"",Author:"",Publisher:"",paypal:"",skrill:"",sentz:"",wise:""};
 const PAYMENT_METHODS=[
-{id:"card",name:"Debit / Credit Card",brands:"Visa · Mastercard · Verve",how:"Pay on our payment provider's secure checkout page. Your card details never touch this site."},
-{id:"transfer",name:"Bank Transfer",brands:"Any Nigerian bank",how:"We email you Book Radio's account details with your reference — transfer from any bank app."},
-{id:"ussd",name:"USSD",brands:"All major banks",how:"Dial your bank's USSD code on any phone and approve with your PIN in your bank's own menu — no internet needed."},
-{id:"mobile-money",name:"Mobile Money",brands:"Mobile money wallets",how:"Pay from your mobile money wallet — approve the prompt that arrives on your phone."},
-{id:"paypal",name:"PayPal",brands:"International readers",how:"For readers outside Nigeria — pay in your own currency with your PayPal account."}];
-let checkout={plan:"Premium",method:"card"};
+{id:"paypal",group:"international",name:"PayPal",brands:"International · Balance or linked card",how:"Pay with your PayPal balance or a card linked to your PayPal account — you approve the payment inside PayPal, never on this site."},
+{id:"skrill",group:"international",name:"Skrill",brands:"International · Skrill wallet",how:"Pay from your Skrill wallet — Book Radio emails you the secure payment details and you approve inside Skrill."},
+{id:"sentz",group:"international",name:"Sentz",brands:"International · Sentz app",how:"Send your membership payment through the Sentz app, using the payment details Book Radio emails you."},
+{id:"wise",group:"international",name:"Wise",brands:"International · Transfer via Wise",how:"Make an international bank transfer via Wise, using the account details Book Radio emails you."},
+{id:"card",group:"nigeria",name:"Debit / Credit Card",brands:"Visa · Mastercard · Verve",how:"Pay on Paystack's secure checkout page. Your card details never touch this site."},
+{id:"transfer",group:"nigeria",name:"Bank Transfer",brands:"Any Nigerian bank",how:"We email you Book Radio's account details with your reference — transfer from any bank app."},
+{id:"ussd",group:"nigeria",name:"USSD",brands:"All major banks",how:"Dial your bank's USSD code on any phone and approve with your PIN in your bank's own menu — no internet needed."},
+{id:"mobile-money",group:"nigeria",name:"Mobile Money",brands:"Mobile money wallets",how:"Pay from your mobile money wallet — approve the prompt that arrives on your phone."}];
+let checkout={plan:"Premium",method:"paypal"};
+function paymentLinkFor(plan,methodId){const m=PAYMENT_METHODS.find(x=>x.id===methodId);
+return m&&m.group==="international"?(PAYMENT_LINKS[methodId]||""):(PAYMENT_LINKS[plan]||"");}
 /* Past events, interviews, magazine & editorial — demo content, labelled throughout.
    Team: Fadare Grace, Grace Agbaje, Israel Agbaje and Israel Adediran are the real
    team (owner-supplied photos, no demo labels); remaining profiles stay labelled demo. */
@@ -730,7 +741,7 @@ return detailHead("Book · "+esc(b.genre),esc(b.title),'by <a href="#/author/'+b
 '<div class="split"><div>'+bookCover(b,true)+'</div><div><p class="font-s" style="font-size:18px">'+esc(b.body)+"</p>"+
 '<div class="kv"><div><b>Author</b>'+esc(b.author)+"</div><div><b>Genre</b>"+esc(b.genre)+"</div><div><b>Language</b>"+esc(b.language)+"</div><div><b>Publisher</b>"+esc(b.publisher)+"</div><div><b>Publication date</b>"+esc(b.pubDate)+"</div><div><b>ISBN</b>"+esc(b.isbn)+"</div></div>"+
 '<div class="actions">'+toggleBtn(state.saved,"save:book:"+b.id,"Saved (this visit)","Save book")+shareBlock(b.title+" by "+b.author+" on Book Radio")+"</div>"+
-'<p class="hint">Buy links appear here when the author or publisher supplies them. Book Radio accepts Visa, Mastercard, Verve, bank transfer, USSD, mobile money and PayPal — <a href="#/membership">see payment methods</a>.</p></div></div>'+
+'<p class="hint">Buy links appear here when the author or publisher supplies them. Book Radio accepts PayPal, Skrill, Sentz and Wise for international readers, plus Visa, Mastercard, Verve, bank transfer, USSD and mobile money in Nigeria — <a href="#/membership">see payment methods</a>.</p></div></div>'+
 section("Related Interviews &amp; Episodes","",'<div class="grid" style="gap:12px">'+(eps.length?eps.map(epRow).join(""):'<div class="empty">No episodes yet.</div>')+"</div>")+
 (evs.length?section("Related Events","",'<div class="grid g3">'+evs.map(eventCard).join("")+"</div>"):"")+"</div>";}
 function episodesPage(cat){cat=cat||"All";const list=EPISODES.filter(e=>cat==="All"||e.category===cat);
@@ -756,7 +767,7 @@ return detailHead("Event · "+esc(e.type),esc(e.title),esc(e.body))+
 '<div class="kv"><div><b>Date</b>'+fmtDate(d)+"</div><div><b>Your time</b>"+fmtTime(d)+'</div><div><b>Station time</b>'+d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit",timeZone:"Africa/Lagos"})+" (Africa/Lagos)</div><div><b>Host</b>"+esc(e.host)+"</div><div><b>Guest</b>"+esc(e.guest)+"</div><div><b>Starts</b>"+countdown(d.getTime())+"</div></div>"+
 '<div class="actions">'+toggleBtn(state.reminders,"reminder:event:"+e.id,"🔔 Reminder set (this visit)","🔔 Remind me")+shareBlock(e.title+" on Book Radio")+"</div>"+
 '<h2 class="font-d">Register your interest</h2><p class="hint">On this public page nothing is submitted or saved — prepare your registration, then copy, download or email it to us.</p>'+
-'<p class="hint">If this event carries a ticket price, you will be able to pay by card (Visa, Mastercard, Verve), bank transfer, USSD, mobile money or PayPal — <a href="#/membership">see payment methods</a>.</p>'+
+'<p class="hint">If this event carries a ticket price, you will be able to pay by PayPal, Skrill, Sentz or Wise internationally, or by card (Visa, Mastercard, Verve), bank transfer, USSD or mobile money from Nigeria — <a href="#/membership">see payment methods</a>.</p>'+
 formHTML("event-registration",[{n:"name",l:"Your name",req:1},{n:"email",l:"Email address",type:"email",req:1},
 {n:"event",l:"Event",type:"select",opts:[e.title]},{n:"notes",l:"Anything we should know?",type:"textarea"}],"Prepare my registration")+"</div>";}
 function newsPage(){return detailHead("The newsroom","Literary News","Stories from the world of books. Demo articles, labelled as such.")+
@@ -913,48 +924,54 @@ formHTML("publisher-partnership",[{n:"name",l:"Your name",req:1},{n:"email",l:"W
 {n:"interest",l:"I'm interested in",type:"select",opts:["Promotional campaign","Featured placement","Book launch event","Publisher profile","Analytics","Something else"]},
 {n:"message",l:"Tell us about your list and goals",type:"textarea",req:1}],"Prepare my enquiry")+"</div>";}
 function payBadgesHTML(){return '<div class="pay-badges" aria-label="Accepted payment methods"><span class="pb-label">We accept</span>'+
-["Visa","Mastercard","Verve","Bank Transfer","USSD","Mobile Money","PayPal"].map(b=>'<span class="pay-badge">'+b+"</span>").join("")+"</div>";}
-function checkoutPanelHTML(){const plan=checkout.plan,m=PAYMENT_METHODS.find(x=>x.id===checkout.method)||PAYMENT_METHODS[0],link=PAYMENT_LINKS[plan]||"";
+["PayPal","Skrill","Sentz","Wise","Visa","Mastercard","Verve","Bank Transfer","USSD","Mobile Money"].map(b=>'<span class="pay-badge">'+b+"</span>").join("")+"</div>";}
+function payMethodHTML(x,m){return '<label class="pay-method'+(x.id===m.id?" on":"")+'"><input type="radio" name="paymethod" value="'+x.id+'"'+(x.id===m.id?" checked":"")+'><span><span class="pm-name">'+x.name+'</span><span class="pm-brands">'+x.brands+'</span><span class="pm-how">'+x.how+"</span></span></label>";}
+function checkoutPanelHTML(){const plan=checkout.plan,m=PAYMENT_METHODS.find(x=>x.id===checkout.method)||PAYMENT_METHODS[0],link=paymentLinkFor(plan,m.id);
 return '<div class="checkout" id="checkoutPanel"><p class="meta" style="font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)">Membership checkout</p>'+
 '<h2 id="checkoutTitle">Complete your '+plan+' membership</h2>'+
-'<p class="hint" style="max-width:720px;font-size:15px">Choose how you would like to pay. Secure online checkout is being connected, so Book Radio will email you a secure payment link for your chosen method. <strong style="color:var(--text)">We never ask for card numbers, CVV, PINs or bank passwords on this site.</strong></p>'+
+'<p class="hint" style="max-width:720px;font-size:15px">Choose how you would like to pay — PayPal, Skrill, Sentz and Wise for readers around the world, or card, transfer, USSD and mobile money from Nigeria. Secure online checkout is being connected, so Book Radio will email you the secure payment details or link for your chosen method. <strong style="color:var(--text)">We never ask for card numbers, CVV, PINs, or PayPal, Skrill, Sentz, Wise or bank passwords on this site.</strong></p>'+
 '<div class="plan-pills" role="group" aria-label="Choose your plan">'+["Premium","Author","Publisher"].map(n=>'<button type="button" class="chip'+(n===plan?" on":"")+'" data-plan="'+n+'" aria-pressed="'+(n===plan)+'">'+n+"</button>").join("")+"</div>"+
-'<form data-checkout novalidate><fieldset class="pay-fieldset"><legend>Payment method</legend><div class="pay-grid">'+
-PAYMENT_METHODS.map(x=>'<label class="pay-method'+(x.id===m.id?" on":"")+'"><input type="radio" name="paymethod" value="'+x.id+'"'+(x.id===m.id?" checked":"")+'><span><span class="pm-name">'+x.name+'</span><span class="pm-brands">'+x.brands+'</span><span class="pm-how">'+x.how+"</span></span></label>").join("")+
-"</div></fieldset>"+
+'<form data-checkout novalidate><fieldset class="pay-fieldset"><legend>Payment method</legend>'+
+'<p class="pay-group">International payment methods <span>— wherever you are reading from</span></p><div class="pay-grid">'+
+PAYMENT_METHODS.filter(x=>x.group==="international").map(x=>payMethodHTML(x,m)).join("")+"</div>"+
+'<p class="pay-group">Pay from Nigeria <span>— card, transfer, USSD &amp; mobile money via Paystack</span></p><div class="pay-grid">'+
+PAYMENT_METHODS.filter(x=>x.group==="nigeria").map(x=>payMethodHTML(x,m)).join("")+"</div></fieldset>"+
 '<div class="pay-summary" aria-live="polite"><div><b>Plan</b><span id="paySumPlan">'+plan+'</span></div><div><b>Price</b>Announced at launch</div><div><b>Paying by</b><span id="paySumMethod">'+m.name+" ("+m.brands+")</span></div></div>"+
 '<div id="payProviderWrap"'+(link?"":" hidden")+'><div class="actions"><a class="btn btn-gold" id="payProviderLink" href="'+esc(link)+'" target="_blank" rel="noopener">Continue to secure checkout \u2197</a></div>'+
-'<p class="hint">You will complete payment on our payment provider\u2019s secure page — or leave your details below and we will email you the link.</p></div>'+
+'<p class="hint" id="payProviderHint">You will complete payment securely with '+m.name+' — or leave your details below and we will email you the payment details.</p></div>'+
 '<div class="grid g2" style="margin-top:18px"><div class="field"><label for="checkout-name">Your name *</label><input id="checkout-name" name="name" required autocomplete="name"></div>'+
-'<div class="field"><label for="checkout-email">Email address *</label><input id="checkout-email" name="email" type="email" required autocomplete="email"><p class="hint">Your secure payment link will be sent here.</p></div></div>'+
+'<div class="field"><label for="checkout-email">Email address *</label><input id="checkout-email" name="email" type="email" required autocomplete="email"><p class="hint">Your secure payment details or link will be sent here.</p></div></div>'+
 '<p class="hint">This public page does not submit or save anything, and no payment is taken here. Continue to copy or download your membership and payment-method details, or open a pre-filled email draft to send to Book Radio.</p>'+
-'<button class="btn btn-gold" type="submit">Request my secure payment link</button><div data-result></div></form></div>';}
-function setPlan(name,scroll){if(!PAYMENT_LINKS.hasOwnProperty(name))return;checkout.plan=name;
+'<button class="btn btn-gold" type="submit">Request my secure payment details</button><div data-result></div></form></div>';}
+function setPlan(name,scroll){if(["Premium","Author","Publisher"].indexOf(name)<0)return;checkout.plan=name;
 document.querySelectorAll("[data-plan-card]").forEach(c=>{const on=c.dataset.planCard===name;c.classList.toggle("plan-on",on);
 const b=c.querySelector("[data-plan]");if(b){b.textContent=on?"Selected \u2713":"Choose "+name;b.className="btn "+(on?"btn-gold":"btn-navy")+" btn-sm";b.setAttribute("aria-pressed",String(on));}});
 document.querySelectorAll(".plan-pills [data-plan]").forEach(b=>{const on=b.dataset.plan===name;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
 const t=$("#checkoutTitle");if(t)t.textContent="Complete your "+name+" membership";
 const sp=$("#paySumPlan");if(sp)sp.textContent=name;
-const link=PAYMENT_LINKS[name]||"",wrap=$("#payProviderWrap"),a=$("#payProviderLink");
+const link=paymentLinkFor(name,checkout.method),wrap=$("#payProviderWrap"),a=$("#payProviderLink");
 if(wrap&&a){wrap.hidden=!link;if(link)a.href=link;}
 if(scroll){const panel=$("#checkoutPanel");if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"});
 toast(name+" selected — choose how you would like to pay.");}}
 function setMethod(id){const m=PAYMENT_METHODS.find(x=>x.id===id);if(!m)return;checkout.method=id;
 document.querySelectorAll(".pay-method").forEach(l=>{const r=l.querySelector("input[type=radio]");l.classList.toggle("on",!!r&&r.value===id);});
-const sm=$("#paySumMethod");if(sm)sm.textContent=m.name+" ("+m.brands+")";}
+const sm=$("#paySumMethod");if(sm)sm.textContent=m.name+" ("+m.brands+")";
+const link=paymentLinkFor(checkout.plan,id),wrap=$("#payProviderWrap"),a=$("#payProviderLink"),ph=$("#payProviderHint");
+if(wrap&&a){wrap.hidden=!link;if(link)a.href=link;}
+if(ph)ph.textContent="You will complete payment securely with "+m.name+" — or leave your details below and we will email you the payment details.";}
 function handleCheckout(form){const name=form.querySelector('[name=name]'),email=form.querySelector('[name=email]');
 let valid=true;[name,email].forEach(el=>{if(!el.value.trim()){valid=false;el.setAttribute("aria-invalid","true");}else el.removeAttribute("aria-invalid");});
 if(email.value&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)){valid=false;email.setAttribute("aria-invalid","true");}
-if(!valid){toast("Please add your name and a valid email so we can send your payment link.");return;}
+if(!valid){toast("Please add your name and a valid email so we can send your payment details.");return;}
 const m=PAYMENT_METHODS.find(x=>x.id===checkout.method)||PAYMENT_METHODS[0];
 const subject="Book Radio — "+checkout.plan+" membership payment request";
 const text=subject+"\n\nPlan: "+checkout.plan+" (price announced at launch)\nPayment method: "+m.name+" ("+m.brands+")\nName: "+name.value.trim()+"\nEmail: "+email.value.trim()+
-"\n\nPlease send me a secure payment link so I can complete my "+checkout.plan+" membership by "+m.name.toLowerCase()+
+"\n\nPlease send me the secure payment details or link so I can complete my "+checkout.plan+" membership by "+m.name+
 ". I understand secure online checkout is being connected and no payment has been taken yet.";
 const box=form.querySelector("[data-result]");
 box.innerHTML='<div class="result" role="status"><h3 class="font-d" style="margin-top:0">Your membership request is ready</h3>'+
-'<p class="hint">No payment has been taken, and nothing was submitted or saved here. Send these details to the Book Radio team and we will email you a secure payment link for '+m.name+
-'. Never send card numbers, CVV or PINs by email.</p><pre>'+esc(text)+'</pre><div class="actions">'+
+'<p class="hint">No payment has been taken, and nothing was submitted or saved here. Send these details to the Book Radio team and we will email you the secure payment details or link for '+m.name+
+'. Never send card numbers, CVV, PINs or wallet passwords by email.</p><pre>'+esc(text)+'</pre><div class="actions">'+
 '<button type="button" class="btn btn-navy btn-sm" data-copyfull>Copy details</button>'+
 '<button type="button" class="btn btn-ghost btn-sm" data-download>Download .txt</button>'+
 '<a class="btn btn-ghost btn-sm" href="mailto:?subject='+encodeURIComponent(subject)+"&body="+encodeURIComponent(text)+'">Open email draft</a></div></div>';
@@ -963,13 +980,13 @@ box.querySelector("[data-download]").onclick=()=>{const a=document.createElement
 box.scrollIntoView({behavior:"smooth",block:"nearest"});}
 function membershipPage(arg){const picked=PLANS.map(p=>p[0]).find(n=>n!=="Free"&&arg&&n.toLowerCase()===String(arg).toLowerCase());
 if(picked)checkout.plan=picked;
-return detailHead("Plans","Membership","Listening is free. Premium, Author and Publisher plans unlock more in the full platform — pricing is announced at launch and set by the Book Radio team, never invented here. Choose a plan, then choose how you would like to pay: card, bank transfer, USSD, mobile money or PayPal.")+
+return detailHead("Plans","Membership","Listening is free. Premium, Author and Publisher plans unlock more in the full platform — pricing is announced at launch and set by the Book Radio team, never invented here. Choose a plan, then choose how you would like to pay: PayPal, Skrill, Sentz or Wise internationally, or card, bank transfer, USSD and mobile money from Nigeria.")+
 '<div class="grid g4">'+PLANS.map(p=>{const paid=p[0]!=="Free",on=checkout.plan===p[0];
 return '<div class="card plan-card'+(on?" plan-on":"")+'" data-plan-card="'+p[0]+'"><h3>'+p[0]+'</h3><p class="meta">'+p[1]+'</p><p class="plan-price">Announced at launch</p><ul class="ticks">'+p[2].map(f=>"<li>"+f+"</li>").join("")+"</ul>"+
 (paid?'<button type="button" class="btn '+(on?"btn-gold":"btn-navy")+' btn-sm" data-plan="'+p[0]+'" data-plan-scroll="1" aria-pressed="'+on+'">'+(on?"Selected \u2713":"Choose "+p[0])+"</button>"
 :'<a class="btn btn-ghost btn-sm" href="#/live">Listen free</a>')+"</div>";}).join("")+"</div>"+
 payBadgesHTML()+checkoutPanelHTML()+
-'<p class="hint" style="margin-top:16px">Accounts and plan management run in the full platform. Until secure checkout is connected, membership payment starts with the request above — Book Radio emails you a secure payment link for the method you choose, and this page collects no card or bank details.</p>'+
+'<p class="hint" style="margin-top:16px">Accounts and plan management run in the full platform. Until secure checkout is connected, membership payment starts with the request above — Book Radio emails you the secure payment details or link for the method you choose, and this page collects no card, wallet or bank details.</p>'+
 '<div class="actions"><a class="btn btn-gold" href="#/for-authors">Authors: submit your book</a><a class="btn btn-ghost" href="#/for-publishers">Publishers: partner with us</a></div></div>';}
 function dashboardsPage(role){const roles={
 listener:["Listener Dashboard","Your listening home",["Followed authors and shows","Saved books and episodes","Event registrations and reminders","Notifications when favourites go live","Listening history and recommendations"]],
@@ -1030,7 +1047,7 @@ function footerHTML(){return '<footer class="site"><div class="wrap"><div class=
 '<div><h3>Join us</h3><a href="#/for-authors">For Authors</a><br><a href="#/for-publishers">For Publishers</a><br><a href="#/membership">Membership</a><br><a href="#/membership">Payment methods</a><br><a href="#/dashboards">Dashboard previews</a></div>'+
 '<div><h3>Home</h3><a href="#/past-events">Past Events</a><br><a href="#/team">Our Team</a><br><a href="#/interviews">Interviews</a><br><a href="#/magazine">Magazine</a><br><a href="#/editorial">Editorial</a></div>'+
 '<div><h3>Company</h3><a href="#/about">About</a><br><a href="#/team">Our Team</a><br><a href="#/contact">Contact</a><br><a href="#/privacy">Privacy Policy</a><br><a href="#/terms">Terms</a><br><a href="#/docs">Documentation</a></div>'+
-'</div><p class="meta" style="color:#A8B5A0;margin-top:28px">Payment methods: Visa · Mastercard · Verve · Bank Transfer · USSD · Mobile Money · PayPal — <a href="#/membership" style="display:inline;padding:0;min-height:0">see Membership</a></p>'+
+'</div><p class="meta" style="color:#A8B5A0;margin-top:28px">Payment methods: PayPal · Skrill · Sentz · Wise · Visa · Mastercard · Verve · Bank Transfer · USSD · Mobile Money — <a href="#/membership" style="display:inline;padding:0;min-height:0">see Membership</a></p>'+
 '<p class="meta" style="color:#A8B5A0;margin-top:8px">© Book Radio. Public shareable edition — no accounts, nothing saved.</p></div></footer>';}
 /* ---------- player, nav, router ---------- */
 function renderPlayer(){$("#player").innerHTML='<div class="player" role="region" aria-label="Live player"><div class="player-in">'+
