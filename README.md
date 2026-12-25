@@ -1,12 +1,12 @@
-# Book Radio
+# Apex Ascender
 
 **Where Authors, Stories & Readers Connect.**
 
-Book Radio is a literary broadcasting platform bringing together live radio and video, author interviews, book discovery, podcasts/episodes, literary events, book clubs, a magazine and editorial desk — in one premium editorial experience.
+Apex Ascender is a literary broadcasting platform bringing together live radio and video, author interviews, book discovery, podcasts/episodes, literary events, book clubs, a magazine and editorial desk — in one premium editorial experience.
 
 ## What's in this repository
 
-- `index.html` — the complete public Book Radio website as a single self-contained file (HTML, CSS and JavaScript inlined). It can be opened directly in a browser or hosted on any static host, including GitHub Pages.
+- `index.html` — the complete public Apex Ascender website as a single self-contained file (HTML, CSS and JavaScript inlined). It can be opened directly in a browser or hosted on any static host, including GitHub Pages.
 - `.nojekyll` — tells GitHub Pages to serve the site as-is.
 
 ## Sections
